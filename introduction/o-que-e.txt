@@ -1,0 +1,59 @@
+What is Blockchain
+
+Blockchain é um livro de registros digital compartilhado entre vários
+computadores. Em vez de uma única empresa ou banco guardar os dados, muitos
+participantes da rede mantêm uma cópia e precisam concordar sobre o que é
+registrado nela.
+
+
+COMO FUNCIONA
+
+1. Alguém envia uma transação (por exemplo, "Ana envia 10 moedas para Bruno").
+2. Os computadores da rede (chamados de nós) verificam se ela é válida.
+3. As transações válidas são agrupadas em um bloco.
+4. A rede concorda sobre o novo bloco por meio de um mecanismo de consenso.
+5. O bloco é ligado ao anterior, formando uma corrente (chain).
+
+
+POR QUE É DIFÍCIL ALTERAR OS DADOS
+
+Cada bloco tem um hash, uma espécie de impressão digital calculada a partir do
+seu conteúdo, e guarda também o hash do bloco anterior. Se alguém mudar um
+registro antigo, o hash daquele bloco muda e a ligação com os blocos seguintes
+se quebra. O restante da rede percebe e rejeita a alteração.
+
+
+MECANISMOS DE CONSENSO MAIS CONHECIDOS
+
+- Proof of Work (Prova de Trabalho): computadores gastam poder de processamento
+  para ter o direito de criar um bloco. Usado pelo Bitcoin.
+- Proof of Stake (Prova de Participação): validadores depositam moedas como
+  garantia e podem perdê-las se agirem de forma desonesta. Usado pelo Ethereum.
+
+
+CARACTERÍSTICAS PRINCIPAIS
+
+- Descentralização: não depende de uma autoridade central.
+- Imutabilidade: o que foi registrado é muito difícil de apagar ou modificar.
+- Transparência: em redes públicas, qualquer pessoa pode consultar as
+  transações.
+- Segurança: usa criptografia para provar quem autorizou cada transação.
+
+
+EXEMPLOS DE USO
+
+- Criptomoedas, como Bitcoin e Ether.
+- Contratos inteligentes: programas que rodam na blockchain e executam regras
+  automaticamente.
+- Rastreamento de produtos em cadeias de suprimentos.
+- Registro de documentos e certificados.
+
+
+LIMITAÇÕES
+
+- Redes públicas costumam processar menos transações por segundo do que
+  sistemas centralizados.
+- Proof of Work consome muita energia.
+- Um dado errado que foi registrado continua lá; a correção é feita com um novo
+  registro.
+- Quem perde a chave privada normalmente perde o acesso aos seus ativos.
