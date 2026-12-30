@@ -1,0 +1,100 @@
+Proof of Work (PoW)
+
+Proof of Work (Prova de Trabalho) é um mecanismo de consenso: uma forma de a
+rede concordar sobre qual será o próximo bloco, sem depender de uma autoridade
+central. Para ter o direito de criar um bloco, um computador precisa provar que
+gastou poder de processamento resolvendo um desafio matemático. É o mecanismo
+usado pelo Bitcoin.
+
+
+COMO FUNCIONA
+
+1. As transações enviadas à rede ficam esperando em uma fila (a mempool).
+2. Um minerador escolhe algumas delas e monta um bloco candidato.
+3. Ele calcula o hash do cabeçalho do bloco, que inclui o hash do bloco
+   anterior, um resumo das transações e um número chamado nonce.
+4. Se o hash não for menor que um valor-alvo definido pela rede, o minerador
+   muda o nonce (ou outros dados do bloco) e tenta de novo.
+5. Quem encontra primeiro um hash válido envia o bloco para a rede.
+6. Os outros nós conferem o bloco e, se estiver correto, passam a construir o
+   próximo em cima dele.
+
+Não há atalho: a única forma de encontrar um hash válido é testar muitas
+possibilidades. Já conferir a resposta é rápido, basta calcular o hash uma vez.
+
+
+UM EXEMPLO SIMPLES
+
+Imagine que a regra seja "o hash precisa começar com quatro zeros":
+
+    bloco + nonce 1   ->  9f2a71...  (não serve)
+    bloco + nonce 2   ->  41c8e0...  (não serve)
+    ...
+    bloco + nonce N   ->  0000b7...  (serve!)
+
+Os valores são ilustrativos. No Bitcoin, o hash é calculado com o SHA-256
+(aplicado duas vezes) e a dificuldade é muito maior.
+
+
+DIFICULDADE
+
+A rede ajusta a dificuldade para que os blocos continuem saindo em um ritmo
+estável. No Bitcoin, a meta é um bloco a cada 10 minutos, em média, e o ajuste
+acontece a cada 2016 blocos (cerca de duas semanas). Se há mais poder de
+processamento na rede, o desafio fica mais difícil; se há menos, fica mais
+fácil.
+
+
+RECOMPENSA DOS MINERADORES
+
+Quem cria um bloco válido recebe:
+
+- Bitcoins novos (o subsídio do bloco).
+- As taxas das transações incluídas no bloco.
+
+O subsídio cai pela metade a cada 210 mil blocos, aproximadamente a cada quatro
+anos. Esse evento é chamado de halving. Desde 2024, o subsídio é de 3,125 BTC
+por bloco.
+
+
+POR QUE É SEGURO
+
+Alterar um bloco antigo muda o seu hash. O atacante teria que refazer o
+trabalho daquele bloco e de todos os seguintes, e ainda ultrapassar o resto da
+rede, que continua minerando. Quando existem versões diferentes da corrente, os
+nós seguem a corrente válida com mais trabalho acumulado. Por isso, quanto mais
+blocos vêm depois de uma transação, mais difícil é revertê-la.
+
+
+ATAQUE DE 51%
+
+Quem controlar a maior parte do poder de processamento pode reorganizar blocos
+recentes, gastar as próprias moedas duas vezes ou impedir que certas transações
+sejam confirmadas. Mesmo assim, não consegue gastar as moedas de outras pessoas
+sem a chave privada delas, nem criar moedas fora das regras. Em redes grandes,
+esse ataque é muito caro; em redes pequenas, o risco é maior.
+
+
+VANTAGENS
+
+- Funciona no Bitcoin desde 2009.
+- Atacar a rede exige gastos reais com equipamentos e energia.
+- Qualquer pessoa pode participar, sem pedir permissão.
+
+
+DESVANTAGENS
+
+- Consome muita energia.
+- Exige equipamentos especializados (ASICs) para minerar Bitcoin com chance de
+  lucro, o que gera lixo eletrônico.
+- A mineração tende a se concentrar em grandes empresas e em pools (grupos de
+  mineradores que dividem as recompensas).
+- Processa poucas transações por segundo no formato usado pelo Bitcoin.
+
+
+PROOF OF WORK x PROOF OF STAKE
+
+No Proof of Work, o direito de criar blocos depende do poder de processamento.
+No Proof of Stake, depende de moedas depositadas como garantia, o que consome
+muito menos energia. O Ethereum usava PoW e mudou para PoS em 2022. Além do
+Bitcoin, redes como Litecoin e Dogecoin usam PoW.
