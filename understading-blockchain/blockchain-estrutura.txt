@@ -1,0 +1,122 @@
+Blockchain Structure
+
+Blockchain Structure (Estrutura da Blockchain) é a forma como os dados são
+organizados em uma blockchain. Como o nome sugere, é uma corrente de blocos:
+cada bloco guarda um conjunto de transações e uma referência ao bloco
+anterior.
+
+
+O BLOCO
+
+Um bloco tem duas partes principais:
+
+- Cabeçalho (header): informações que identificam o bloco e o ligam à
+  corrente.
+- Corpo (body): a lista das transações incluídas no bloco.
+
+
+CABEÇALHO DO BLOCO
+
+No Bitcoin, o cabeçalho tem 80 bytes e estes campos:
+
+- Versão: indica quais regras o bloco segue ou sinaliza.
+- Hash do bloco anterior: o que liga este bloco ao anterior.
+- Merkle root: um hash que resume todas as transações do bloco.
+- Timestamp: o horário aproximado em que o bloco foi criado.
+- Bits (alvo de dificuldade): o valor-alvo que o hash do bloco precisa
+  respeitar, em formato compacto.
+- Nonce: o número que o minerador altera até encontrar um hash válido.
+
+Outras blockchains usam campos diferentes, mas a ideia de ligar cada bloco ao
+anterior por meio de um hash é a mesma.
+
+
+HASH
+
+Um hash é uma espécie de impressão digital dos dados. Uma função de hash recebe
+dados de qualquer tamanho e devolve um resultado de tamanho fixo. No Bitcoin,
+o identificador de um bloco é o SHA-256 do seu cabeçalho, aplicado duas vezes.
+
+Características importantes:
+
+- Os mesmos dados geram sempre o mesmo hash.
+- Uma pequena mudança nos dados gera um hash completamente diferente.
+- A partir do hash, não é viável descobrir os dados originais.
+- É praticamente impossível encontrar dois dados diferentes com o mesmo hash.
+
+
+COMO OS BLOCOS SE LIGAM
+
+    +----------------+     +----------------+     +----------------+
+    | Bloco 0        |     | Bloco 1        |     | Bloco 2        |
+    | (gênese)       |     |                |     |                |
+    | anterior: 000  | <-- | anterior: A1F  | <-- | anterior: 7C3  |
+    | hash: A1F      |     | hash: 7C3      |     | hash: E92      |
+    | transações     |     | transações     |     | transações     |
+    +----------------+     +----------------+     +----------------+
+
+Os valores são ilustrativos. Um hash real do SHA-256 tem 64 caracteres em
+hexadecimal.
+
+
+BLOCO GÊNESE
+
+É o primeiro bloco da corrente. Como não existe bloco antes dele, o campo do
+hash anterior é preenchido com zeros. No Bitcoin, o bloco gênese foi criado em
+janeiro de 2009.
+
+
+ÁRVORE DE MERKLE
+
+As transações de um bloco são resumidas em uma estrutura chamada árvore de
+Merkle:
+
+1. Calcula-se o hash de cada transação.
+2. Os hashes são agrupados em pares, e calcula-se o hash de cada par.
+3. O processo se repete até sobrar um único hash: a Merkle root.
+
+                    Merkle root
+                    /         \
+               Hash AB       Hash CD
+               /    \        /    \
+          Hash A  Hash B  Hash C  Hash D
+            |       |       |       |
+           Tx A    Tx B    Tx C    Tx D
+
+No Bitcoin, quando um nível tem uma quantidade ímpar de hashes, o último é
+repetido para formar o par.
+
+Vantagens:
+
+- Qualquer alteração em uma transação muda a Merkle root.
+- É possível provar que uma transação está em um bloco sem baixar todas as
+  outras. É o que carteiras leves fazem.
+
+
+POR QUE É DIFÍCIL ALTERAR OS DADOS
+
+Se alguém mudar uma transação antiga:
+
+1. A Merkle root daquele bloco muda.
+2. Com isso, o hash do bloco também muda.
+3. O bloco seguinte passa a apontar para um hash que não existe mais, e a
+   corrente se quebra.
+
+Para esconder a alteração, seria preciso recalcular aquele bloco e todos os
+seguintes, e convencer o resto da rede a aceitar a nova versão. Em uma rede
+grande, isso é extremamente caro.
+
+
+ONDE FICA A BLOCKCHAIN
+
+A blockchain não fica em um único servidor. Os computadores da rede, chamados
+de nós (nodes), guardam cópias dela:
+
+- Nó completo (full node): guarda ou verifica todos os blocos e confere as
+  regras por conta própria.
+- Nó leve (light node): guarda principalmente os cabeçalhos e pede aos nós
+  completos o restante, quando precisa.
+
+Quando um novo bloco é criado, ele é enviado à rede, e cada nó o verifica antes
+de adicioná-lo à sua cópia. A forma de escolher quem cria o próximo bloco é
+definida pelo mecanismo de consenso, como o Proof of Work ou o Proof of Stake.
