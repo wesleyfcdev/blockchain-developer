@@ -1,0 +1,108 @@
+Decentralization
+
+Decentralization (Descentralização) é a distribuição do controle de uma rede
+entre muitos participantes, em vez de concentrá-lo em uma única empresa,
+governo ou servidor. Na blockchain, muitos computadores guardam os dados,
+conferem as regras e ajudam a decidir o que entra na corrente.
+
+
+CENTRALIZADO x DESCENTRALIZADO
+
+- Centralizado: uma entidade controla o sistema e os dados. É o caso de um
+  banco, que mantém o registro das contas e pode aprovar, bloquear ou reverter
+  operações.
+- Descentralizado: várias partes independentes mantêm o registro. Nenhuma
+  delas, sozinha, decide o que é válido.
+
+    CENTRALIZADO                 DESCENTRALIZADO
+
+      o     o                      o --- o
+       \   /                      / \   / \
+    o -- [S] -- o                o --- o --- o
+       /   \                      \   / \   /
+      o     o                      o --- o
+
+    [S] = servidor central         o = nó da rede
+
+
+COMO A BLOCKCHAIN FUNCIONA SEM UMA AUTORIDADE CENTRAL
+
+- Cópias distribuídas: os nós (nodes) guardam cópias da blockchain.
+- Verificação própria: um nó completo confere cada transação e cada bloco por
+  conta própria, sem precisar confiar em quem os enviou.
+- Consenso: um mecanismo, como o Proof of Work ou o Proof of Stake, define
+  como a rede concorda sobre o próximo bloco.
+- Criptografia: só quem tem a chave privada consegue autorizar o uso dos
+  próprios fundos.
+- Incentivos: mineradores e validadores são recompensados por seguir as regras.
+
+
+O QUE PODE SER DESCENTRALIZADO
+
+A descentralização não é um "sim ou não": é uma questão de grau, e uma rede
+pode ser mais descentralizada em um aspecto do que em outro.
+
+- Nós: quantos existem, quem os opera e onde estão.
+- Produção de blocos: quantos mineradores ou validadores participam e quanto
+  poder cada um tem.
+- Desenvolvimento: quem escreve o software e quantas implementações existem.
+- Governança: quem decide as mudanças nas regras.
+- Distribuição das moedas: se poucas pessoas concentram grande parte delas, o
+  que pesa ainda mais em redes com Proof of Stake.
+
+
+VANTAGENS
+
+- Não há um ponto único de falha: a rede continua funcionando mesmo que alguns
+  nós saiam do ar.
+- Resistência à censura: é mais difícil impedir alguém de enviar transações.
+- Menos necessidade de confiar em intermediários.
+- Transparência: em blockchains públicas, qualquer pessoa pode conferir os
+  dados.
+- Mais dificuldade para alterar o histórico.
+
+
+DESVANTAGENS
+
+- Costuma ser mais lenta, porque muitos nós precisam receber e conferir os
+  mesmos dados.
+- Mudanças nas regras são mais difíceis de aprovar e podem dividir a rede
+  (fork).
+- Em geral não há a quem recorrer: se a chave privada for perdida ou o valor
+  for enviado ao endereço errado, pode não ser possível recuperar.
+- A responsabilidade pela segurança fica com o usuário.
+
+
+O TRILEMA DA BLOCKCHAIN
+
+É a ideia de que é difícil ter, ao mesmo tempo e no nível máximo:
+
+- Descentralização
+- Segurança
+- Escalabilidade (processar muitas transações)
+
+Melhorar um desses pontos costuma exigir concessões em outro. Por exemplo,
+blocos muito maiores permitem mais transações, mas tornam mais caro manter um
+nó, o que reduz o número de participantes. Soluções de segunda camada (layer
+2), como a Lightning Network do Bitcoin e os rollups do Ethereum, tentam
+aumentar a capacidade sem abrir mão dos outros dois.
+
+
+RISCOS DE CENTRALIZAÇÃO
+
+Uma blockchain pode parecer descentralizada e ainda ter pontos de concentração:
+
+- Poucos pools de mineração reunindo a maior parte do poder de processamento.
+- Grandes quantidades de moedas em staking em poucos serviços ou corretoras.
+- Muitos nós hospedados nos mesmos provedores de nuvem.
+- Usuários que deixam suas chaves com corretoras (custódia).
+- Uma empresa ou um grupo pequeno com poder de mudar as regras.
+
+
+BLOCKCHAINS PÚBLICAS x PERMISSIONADAS
+
+- Pública (permissionless): qualquer pessoa pode participar. Exemplos: Bitcoin
+  e Ethereum.
+- Permissionada: só participantes autorizados conferem e produzem blocos, como
+  em redes criadas por um conjunto de empresas. Costuma ser mais rápida, mas
+  menos descentralizada. Exemplo: Hyperledger Fabric.
