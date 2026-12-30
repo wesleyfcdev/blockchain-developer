@@ -1,0 +1,91 @@
+Applications and Uses
+
+A blockchain começou como a base do Bitcoin, mas o mesmo tipo de registro
+compartilhado pode ser usado em outras situações. Ela é mais útil quando várias
+partes precisam confiar nos mesmos dados e nenhuma delas deve controlá-los
+sozinha.
+
+
+PAGAMENTOS E TRANSFERÊNCIAS
+
+- Criptomoedas: Bitcoin e Ether podem ser enviados de uma pessoa para outra sem
+  um banco no meio.
+- Remessas internacionais: o envio funciona a qualquer hora, inclusive fins de
+  semana e feriados.
+- Stablecoins: moedas digitais que buscam manter um valor estável, geralmente
+  acompanhando uma moeda como o dólar. Essa estabilidade depende das reservas
+  ou do mecanismo de quem as emite, e pode falhar.
+
+
+CONTRATOS INTELIGENTES
+
+São programas que rodam na blockchain e executam regras automaticamente. Por
+exemplo: "se o pagamento chegar, transfira a propriedade do item digital".
+Depois de publicados, costumam ser difíceis de alterar, então um erro no código
+pode causar perdas. São a base de muitas das aplicações abaixo.
+
+
+FINANÇAS DESCENTRALIZADAS (DeFi)
+
+Serviços financeiros que funcionam por meio de contratos inteligentes:
+
+- Empréstimos com criptoativos como garantia.
+- Troca de um ativo por outro em corretoras descentralizadas (DEX).
+- Rendimentos para quem fornece ativos a esses serviços.
+
+Os riscos incluem falhas no código, golpes e variações bruscas de preço.
+
+
+TOKENS E PROPRIEDADE DIGITAL
+
+- Tokens fungíveis: cada unidade é igual às outras, como pontos ou moedas.
+- NFTs (tokens não fungíveis): cada um é único e pode representar uma obra
+  digital, um ingresso ou um item de jogo. Ter o NFT não significa, por si só,
+  ter os direitos autorais da obra.
+- Tokenização de ativos: representar na blockchain bens do mundo real, como
+  imóveis ou títulos. Os direitos sobre o bem dependem de contratos e de leis
+  fora da rede.
+
+
+CADEIAS DE SUPRIMENTOS
+
+Cada etapa (produção, transporte, venda) pode ser registrada, o que ajuda a
+rastrear a origem de alimentos, remédios e outros produtos. A blockchain
+protege o registro contra alterações, mas não garante que a informação inserida
+seja verdadeira.
+
+
+DOCUMENTOS E IDENTIDADE
+
+- Diplomas e certificados: guarda-se o hash do documento, e quem recebe uma
+  cópia pode conferir se ela foi alterada.
+- Identidade digital: a pessoa controla suas credenciais e mostra apenas o
+  necessário em cada situação.
+
+Dados pessoais não devem ser gravados diretamente em uma rede pública, porque
+são muito difíceis de apagar.
+
+
+ORGANIZAÇÕES E VOTAÇÕES
+
+DAOs (organizações autônomas descentralizadas) usam contratos inteligentes para
+administrar recursos e registrar votos dos participantes. Para eleições
+públicas, o uso é bem mais discutido, por causa do sigilo do voto e da
+segurança dos aparelhos dos eleitores.
+
+
+REDES PÚBLICAS E PERMISSIONADAS
+
+- Públicas: qualquer pessoa pode participar (Bitcoin, Ethereum).
+- Permissionadas: só participantes autorizados, comum entre empresas
+  (Hyperledger Fabric).
+
+
+ANTES DE USAR, PERGUNTE
+
+1. Várias partes precisam gravar nos mesmos dados?
+2. Elas não confiam totalmente umas nas outras?
+3. É ruim deixar uma única organização no controle?
+
+Se a resposta for "não", um banco de dados comum provavelmente é a melhor
+escolha.
