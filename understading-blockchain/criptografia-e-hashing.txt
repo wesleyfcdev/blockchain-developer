@@ -1,0 +1,117 @@
+Cryptography
+
+Cryptography (Criptografia) é o conjunto de técnicas usadas para proteger
+informações usando matemática. Na blockchain, ela serve para provar quem
+autorizou uma transação e para detectar qualquer alteração nos dados, sem
+depender de uma autoridade central.
+
+É importante saber que, na maioria das blockchains públicas, como Bitcoin e
+Ethereum, os dados não são secretos: qualquer pessoa pode ler as transações.
+A criptografia é usada principalmente para garantir autoria e integridade.
+
+
+CRIPTOGRAFIA SIMÉTRICA x ASSIMÉTRICA
+
+- Simétrica: a mesma chave cifra e decifra os dados. É rápida, mas as duas
+  partes precisam combinar a chave de forma segura. Exemplo: AES.
+- Assimétrica (de chave pública): usa um par de chaves, uma pública e uma
+  privada, matematicamente ligadas. Exemplos: RSA e curvas elípticas.
+
+As blockchains usam a criptografia assimétrica para identificar os usuários e
+assinar transações.
+
+
+CHAVES E ENDEREÇOS
+
+    chave privada  ->  chave pública  ->  endereço
+
+- Chave privada: um número secreto, escolhido de forma aleatória. Quem a tem
+  controla os fundos.
+- Chave pública: calculada a partir da chave privada. Pode ser compartilhada.
+- Endereço: uma versão resumida, geralmente derivada do hash da chave pública,
+  usada para receber valores.
+
+O caminho só funciona em um sentido: não é viável descobrir a chave privada a
+partir da chave pública ou do endereço. Bitcoin e Ethereum usam a mesma curva
+elíptica, chamada secp256k1.
+
+Se a chave privada for perdida, em geral não há como recuperar os fundos. Se
+for roubada, o ladrão pode movê-los. Muitas carteiras geram uma frase de
+recuperação (seed phrase), de 12 ou 24 palavras, a partir da qual as chaves são
+recriadas. Ela nunca deve ser compartilhada.
+
+
+ASSINATURA DIGITAL
+
+A assinatura digital prova que o dono da chave privada autorizou uma
+transação, sem revelar a chave.
+
+1. A carteira calcula o hash da transação.
+2. Com a chave privada, assina esse hash.
+3. A transação e a assinatura são enviadas à rede.
+4. Os nós usam a chave pública para conferir se a assinatura é válida.
+
+Se qualquer dado da transação for alterado, a assinatura deixa de ser válida.
+O Bitcoin usa os algoritmos ECDSA e Schnorr (este desde a atualização Taproot,
+em 2021). O Ethereum usa ECDSA para assinar as transações dos usuários.
+
+
+HASHING
+
+Hashing é o processo de passar dados por uma função que devolve um resultado de
+tamanho fixo, chamado hash. Ele funciona como uma impressão digital dos dados.
+
+Exemplo real com SHA-256, mudando apenas a primeira letra:
+
+    "Blockchain"  ->  625da44e4eaf58d61cf048d168aa6f5e
+                      492dea166d8bb54ec06c30de07db57e1
+
+    "blockchain"  ->  ef7797e13d3a75526946a3bcf00daec9
+                      fc9c9c4d51ddc7cc5df888f74dd434d1
+
+(Cada hash foi dividido em duas linhas para facilitar a leitura.)
+
+
+PROPRIEDADES DE UMA BOA FUNÇÃO DE HASH
+
+- Determinística: os mesmos dados geram sempre o mesmo hash.
+- Rápida de calcular.
+- Efeito avalanche: uma pequena mudança gera um hash completamente diferente.
+- Resistente à pré-imagem: a partir do hash, não é viável descobrir os dados
+  originais.
+- Resistente à segunda pré-imagem: dado um conteúdo, não é viável achar outro
+  com o mesmo hash.
+- Resistente a colisões: não é viável encontrar quaisquer dois conteúdos com o
+  mesmo hash.
+
+Colisões existem, porque há infinitas entradas possíveis e um número limitado
+de saídas. O que importa é que encontrá-las seja inviável na prática. Funções
+antigas, como MD5 e SHA-1, já tiveram colisões encontradas e não devem ser
+usadas para segurança.
+
+
+HASHING x CRIPTOGRAFIA (CIFRAGEM)
+
+                   Cifragem                 Hashing
+    Reversível?    Sim, com a chave         Não
+    Usa chave?     Sim                      Não (no hash comum)
+    Tamanho        Cresce com os dados      Fixo
+    Objetivo       Esconder o conteúdo      Verificar integridade
+
+
+FUNÇÕES DE HASH MAIS USADAS
+
+- SHA-256: usada no Bitcoin, na mineração, nos identificadores de blocos e na
+  árvore de Merkle.
+- RIPEMD-160: usada no Bitcoin, junto com o SHA-256, para gerar endereços.
+- Keccak-256: usada no Ethereum. É parecida com o SHA3-256 padronizado, mas não
+  é igual: as duas geram resultados diferentes.
+
+
+ONDE O HASHING APARECE NA BLOCKCHAIN
+
+- Ligação entre blocos: cada bloco guarda o hash do anterior.
+- Merkle root: um único hash que resume todas as transações do bloco.
+- Proof of Work: mineradores procuram um hash abaixo de um valor-alvo.
+- Endereços: derivados do hash da chave pública.
+- Assinaturas: o que se assina é o hash da transação.
