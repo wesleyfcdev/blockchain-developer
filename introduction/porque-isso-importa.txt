@@ -1,0 +1,49 @@
+Why it matters
+
+A blockchain é importante porque permite que pessoas que não se conhecem, e
+não precisam confiar umas nas outras, mantenham juntas um mesmo registro. Em
+muitos sistemas, essa confiança depende de um intermediário, como um banco, um
+cartório ou uma empresa. Na blockchain, ela vem das regras da rede, da
+criptografia e do consenso entre os participantes.
+
+
+O PROBLEMA QUE ELA RESOLVE
+
+Um arquivo digital pode ser copiado quantas vezes se quiser. Com dinheiro,
+isso seria um desastre: a mesma moeda poderia ser gasta duas vezes. A solução
+comum é deixar uma instituição controlar os saldos. O Bitcoin mostrou que uma
+rede pode evitar o gasto duplo sem esse controlador central.
+
+
+POR QUE ISSO FAZ DIFERENÇA
+
+- Menos dependência de intermediários: duas pessoas podem transferir valor
+  diretamente, a qualquer hora e entre países.
+- Sem um único ponto de falha: como muitos computadores têm uma cópia, a rede
+  continua funcionando se alguns deles saírem do ar.
+- Histórico difícil de adulterar: quem tentar mudar um registro antigo será
+  percebido pelo restante da rede.
+- Transparência: em redes públicas, qualquer pessoa pode conferir as
+  transações.
+- Acordos automáticos: contratos inteligentes executam as regras programadas
+  sem que alguém precise aplicá-las manualmente.
+- Propriedade digital: quem tem a chave privada controla os próprios ativos.
+
+
+ONDE PODE AJUDAR
+
+- Pagamentos e remessas internacionais.
+- Rastreamento da origem de alimentos, remédios e outros produtos.
+- Verificação de diplomas, certificados e documentos.
+- Aplicações financeiras que funcionam por meio de contratos inteligentes.
+
+
+QUANDO ELA NÃO É NECESSÁRIA
+
+Se uma única organização confiável já pode cuidar dos dados, um banco de dados
+comum costuma ser mais simples, rápido e barato. A blockchain faz mais sentido
+quando várias partes precisam compartilhar um registro e nenhuma delas deve
+controlá-lo sozinha.
+
+Ela também não garante que a informação registrada seja verdadeira: se alguém
+registrar um dado falso, ele ficará guardado do mesmo jeito.
