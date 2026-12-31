@@ -1,0 +1,168 @@
+Blockchain Forking
+
+Blockchain Forking (Bifurcação de Blockchain) é quando a corrente se divide em
+dois ou mais caminhos a partir de um mesmo bloco. Até esse ponto o histórico é
+igual; depois dele, cada ramo tem blocos diferentes.
+
+                                  +--> [101a] --> [102a]     ramo A
+    [98] --> [99] --> [100] ------+
+                                  +--> [101b]                ramo B
+
+Isso pode acontecer por acaso, no funcionamento normal da rede, ou de propósito,
+quando as regras do protocolo mudam.
+
+
+POR QUE ACONTECE
+
+Em uma blockchain não há um servidor central que manda todos atualizarem. Cada
+nó roda o próprio software e decide quais blocos aceita. Se os nós enxergam
+blocos diferentes, ou seguem regras diferentes, a corrente pode se dividir.
+
+Motivos mais comuns:
+
+- Dois blocos produzidos quase ao mesmo tempo.
+- Atualizações para corrigir falhas ou adicionar recursos.
+- Desacordo da comunidade sobre o rumo do projeto.
+- Reação a um ataque ou roubo.
+- Erros no software que fazem os nós discordarem sobre a validade de um bloco.
+
+
+FORK TEMPORÁRIO
+
+Acontece quando dois produtores criam um bloco válido quase ao mesmo tempo. Uma
+parte da rede recebe um primeiro, a outra parte recebe o outro.
+
+A divisão se resolve sozinha, pela regra de escolha de cadeia do protocolo:
+
+- No Bitcoin (PoW), vale a cadeia válida com mais trabalho acumulado.
+- No Ethereum (PoS), vale o ramo com mais peso em votos dos validadores.
+
+O bloco que fica de fora é chamado de bloco obsoleto (stale block). Muitas vezes
+também é chamado de órfão. As transações dele que não entraram no ramo vencedor
+voltam para a mempool.
+
+A troca de um ramo por outro é chamada de reorganização (reorg). Por causa dela,
+recebimentos de valor alto esperam várias confirmações ou a finalidade do bloco.
+
+
+SOFT FORK
+
+É uma mudança que deixa as regras mais restritas. O que era válido pode passar a
+ser inválido, mas o que é válido nas regras novas continua válido nas antigas.
+
+- Nós antigos continuam aceitando os blocos novos.
+- É compatível com versões anteriores (backward compatible).
+- Para funcionar bem, a maioria do poder de produção de blocos precisa aplicar
+  as regras novas.
+
+Exemplos no Bitcoin:
+
+- SegWit (2017): separou as assinaturas do restante dos dados da transação,
+  abrindo mais espaço nos blocos.
+- Taproot (2021): trouxe as assinaturas Schnorr, com mais privacidade e
+  eficiência.
+
+
+HARD FORK
+
+É uma mudança incompatível com as regras antigas. Blocos válidos nas regras
+novas são rejeitados por quem não atualizou.
+
+- Todos os nós precisam atualizar para continuar na mesma rede.
+- Se parte da comunidade não aceitar, surgem duas redes e duas moedas.
+
+Um hard fork não significa necessariamente divisão. Quando há consenso, todos
+atualizam e a rede antiga fica sem uso. O Ethereum faz várias atualizações
+assim, como London (2021), The Merge (2022), Dencun (2024) e Pectra (2025).
+
+Exemplos que dividiram a rede:
+
+- Ethereum e Ethereum Classic (2016): depois do ataque ao The DAO, em que cerca
+  de 3,6 milhões de ETH foram desviados, a maioria aceitou uma mudança para
+  devolver os fundos. Quem foi contra continuou na cadeia original, hoje chamada
+  de Ethereum Classic.
+- Bitcoin e Bitcoin Cash (2017): nasceu da disputa sobre como aumentar a
+  capacidade da rede. O Bitcoin Cash optou por blocos maiores.
+- Bitcoin Cash e Bitcoin SV (2018): uma nova divisão, agora dentro do Bitcoin
+  Cash.
+
+
+SOFT FORK x HARD FORK
+
+    Característica        | Soft fork             | Hard fork
+    ----------------------+-----------------------+---------------------------
+    Regras                | Ficam mais restritas  | Mudam de forma
+                          |                       | incompatível
+    Nós antigos           | Aceitam os blocos     | Rejeitam os blocos
+                          | novos                 | novos
+    Atualização           | Não é obrigatória     | Obrigatória para seguir
+                          | para todos            | na rede nova
+    Risco de duas moedas  | Baixo                 | Maior
+    Exemplo               | SegWit, Taproot       | Bitcoin Cash
+
+
+O QUE ACONTECE COM AS MOEDAS
+
+Quando um hard fork divide a rede, o histórico até a divisão é copiado nas duas.
+Quem tinha saldo antes passa a ter saldo nos dois lados, controlado pela mesma
+chave privada.
+
+Isso não significa dinheiro dobrado: cada moeda tem o próprio preço, e a nova
+pode valer pouco ou nada. Se o saldo está em uma corretora, é ela que decide se
+vai entregar a moeda nova.
+
+
+ATAQUE DE REPETIÇÃO (REPLAY ATTACK)
+
+Como as duas redes têm o mesmo histórico, uma transação assinada para uma pode
+ser válida também na outra, e alguém pode copiá-la e reenviá-la.
+
+    Você assina:   enviar 1 moeda na rede A
+    Outra pessoa:  reenvia a mesma transação na rede B
+
+A proteção contra repetição (replay protection) faz a assinatura valer em uma só
+rede. No Ethereum, o EIP-155 inclui o identificador da rede (chain ID) na
+transação.
+
+
+QUEM DECIDE
+
+Ninguém decide sozinho. Uma mudança costuma passar por estas etapas:
+
+1. Proposta pública: BIP no Bitcoin, EIP no Ethereum.
+2. Discussão e revisão por desenvolvedores e comunidade.
+3. Implementação no software e testes em redes de teste.
+4. Ativação em um bloco, data ou época combinada.
+
+Desenvolvedores escrevem o código, mas quem o adota são os operadores de nós,
+mineradores ou validadores, corretoras e usuários.
+
+
+FORK DE CÓDIGO
+
+A palavra fork também é usada para copiar o código de um projeto e criar outro a
+partir dele. É diferente de dividir a corrente: a rede nova começa o próprio
+histórico.
+
+Exemplo: o Litecoin foi criado a partir do código do Bitcoin.
+
+
+CUIDADOS DURANTE UM FORK
+
+- Nunca informe sua frase de recuperação para "resgatar" moedas novas. É um
+  golpe comum.
+- Verifique se a sua carteira e a sua corretora apoiam a mudança.
+- Se você opera um nó, atualize o software antes do bloco de ativação.
+- Evite enviar valores durante a divisão, principalmente sem proteção contra
+  repetição.
+
+
+RESUMO
+
+- Fork é a divisão da corrente em mais de um caminho.
+- Forks temporários são normais e a própria rede os resolve.
+- Soft fork restringe as regras e é compatível com os nós antigos.
+- Hard fork é incompatível e pode criar duas redes e duas moedas.
+
+Veja mais em protocolos-de-consenso.txt, PoW.txt, PoS.txt e
+redes-blockchain.txt.
