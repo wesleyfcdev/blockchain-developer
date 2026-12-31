@@ -1,0 +1,143 @@
+Blockchain Networks
+
+Blockchain Networks (Redes Blockchain) são os conjuntos de computadores que
+mantêm uma blockchain funcionando. Cada computador conectado é chamado de nó
+(node). Juntos, os nós guardam os dados, repassam transações e conferem se
+todos estão seguindo as mesmas regras.
+
+
+COMO A REDE É ORGANIZADA
+
+A maioria das blockchains usa uma rede peer-to-peer (P2P, ou ponto a ponto).
+Não existe um servidor central: cada nó se conecta a alguns outros e repassa
+o que recebe.
+
+    CLIENTE-SERVIDOR               PEER-TO-PEER
+
+    A       B                      A ------- B
+     \     /                       | \     / |
+     SERVIDOR                      |    X    |
+     /     \                       | /     \ |
+    C       D                      C ------- D
+
+Se o servidor do primeiro modelo cair, todos param. No segundo, se um nó sair,
+os outros continuam conversando.
+
+
+TIPOS DE NÓS
+
+- Nó completo (full node): baixa os blocos e verifica as regras por conta
+  própria.
+- Nó de arquivo (archive node): além disso, guarda todo o histórico de estados.
+  Ocupa muito espaço.
+- Nó leve (light node): guarda principalmente os cabeçalhos dos blocos e pede
+  o restante aos nós completos.
+- Minerador (Proof of Work): monta blocos e gasta poder computacional para
+  que sejam aceitos.
+- Validador (Proof of Stake): deixa moedas em staking para propor e confirmar
+  blocos.
+
+
+O CAMINHO DE UMA TRANSAÇÃO
+
+1. A carteira cria a transação e a assina com a chave privada.
+2. A transação é enviada a um nó.
+3. O nó confere e repassa aos vizinhos.
+4. Ela espera na mempool, a fila de transações pendentes.
+5. Um minerador ou validador a inclui em um bloco.
+6. O bloco é espalhado pela rede e conferido pelos outros nós.
+7. A cada novo bloco em cima dele, fica mais difícil desfazer a transação.
+
+
+TIPOS DE REDES
+
+- Pública (permissionless): qualquer pessoa pode ler, enviar transações e
+  participar. Exemplos: Bitcoin e Ethereum.
+- Privada (permissioned): uma organização decide quem entra e o que cada um
+  pode fazer.
+- Consórcio: um grupo de organizações divide o controle. Exemplo de uso: várias
+  empresas acompanhando a mesma cadeia de suprimentos.
+- Híbrida: mistura partes públicas e partes restritas.
+
+Hyperledger Fabric e Corda são plataformas usadas para redes com permissão.
+Em geral, elas são mais rápidas, mas exigem mais confiança em quem controla o
+acesso.
+
+
+MAINNET, TESTNET E REDE LOCAL
+
+- Mainnet: a rede principal, onde os ativos têm valor real.
+- Testnet: rede pública de testes. As moedas não têm valor e costumam ser
+  obtidas de graça em faucets. Exemplos: Sepolia e Hoodi (Ethereum), Testnet4 e
+  Signet (Bitcoin).
+- Rede local: roda no próprio computador do desenvolvedor, com ferramentas como
+  Anvil (Foundry) ou Hardhat Network.
+
+Fluxo comum de um desenvolvedor:
+
+    Rede local ---> Testnet ---> Mainnet
+
+
+CHAIN ID
+
+Nas redes compatíveis com Ethereum (EVM), cada uma tem um número que a
+identifica: o Chain ID. Ele impede que uma transação assinada para uma rede
+seja reaproveitada em outra.
+
+- Ethereum Mainnet: 1
+- Sepolia: 11155111
+
+Para se conectar a uma rede, a carteira ou aplicação usa um endereço RPC, que
+é a "porta de entrada" para um nó.
+
+
+CAMADAS E REDES LIGADAS
+
+- Layer 1: a blockchain principal, com sua própria segurança e consenso.
+  Exemplos: Bitcoin, Ethereum e Solana.
+- Layer 2: funciona sobre uma Layer 1 para fazer mais transações com menos
+  custo. Exemplos: Lightning Network (Bitcoin), Arbitrum e Optimism (Ethereum).
+- Sidechain: blockchain paralela, ligada à principal, mas com segurança própria.
+- Bridge: liga duas redes para transferir ativos ou mensagens entre elas. É um
+  ponto que costuma ser alvo de ataques.
+
+
+FORKS: QUANDO AS REGRAS MUDAM
+
+- Soft fork: as regras ficam mais restritas. Nós antigos continuam aceitando os
+  novos blocos.
+- Hard fork: a mudança não é compatível com as regras antigas. Quem não
+  atualizar passa a seguir outra cadeia, e a rede pode se dividir. Exemplo:
+  Ethereum e Ethereum Classic.
+
+
+O TRILEMA DA BLOCKCHAIN
+
+É difícil ter o máximo das três qualidades ao mesmo tempo:
+
+- Descentralização: muitos participantes independentes.
+- Segurança: resistência a ataques.
+- Escalabilidade: muitas transações, com rapidez e baixo custo.
+
+Melhorar uma costuma exigir concessões em outra. As Layer 2 são uma das formas
+de tentar escalar sem abrir mão da segurança da Layer 1.
+
+
+RISCOS DE UMA REDE
+
+- Ataque de 51%: quem controla a maior parte do poder de mineração pode
+  reorganizar blocos recentes e gastar a mesma moeda duas vezes.
+- Ataque Sybil: uma pessoa cria muitas identidades falsas para ganhar
+  influência. PoW e PoS tornam isso caro.
+- Ataque de eclipse: um nó é cercado por nós do atacante e passa a enxergar uma
+  versão falsa da rede.
+
+
+RESUMO
+
+- Uma rede blockchain é formada por nós ligados em P2P.
+- Redes públicas são abertas; redes privadas e de consórcio controlam o acesso.
+- Desenvolvedores testam em rede local e testnet antes de ir para a mainnet.
+- Layer 2, sidechains e bridges ampliam o que uma rede consegue fazer.
+- Antes de usar uma rede, vale perguntar: quem pode participar e quem garante a
+  segurança?
