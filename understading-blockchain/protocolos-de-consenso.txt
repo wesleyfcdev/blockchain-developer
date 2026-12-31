@@ -1,0 +1,106 @@
+Consensus Protocols
+
+Consensus Protocols (Protocolos de Consenso) são as regras que os nós de uma
+blockchain seguem para concordar sobre quais blocos e transações são válidos e
+em que ordem entram na corrente. Como não há uma autoridade central, é o
+consenso que mantém as cópias da blockchain iguais em toda a rede.
+
+
+O PROBLEMA QUE O CONSENSO RESOLVE
+
+Em uma rede distribuída, as mensagens atrasam, computadores saem do ar e alguns
+participantes podem mentir. Mesmo assim, os nós honestos precisam chegar à
+mesma resposta.
+
+Isso é conhecido como o Problema dos Generais Bizantinos: vários generais
+precisam combinar um ataque trocando mensagens, mas alguns podem ser
+traidores. Um sistema que continua funcionando mesmo com participantes
+maliciosos é chamado de tolerante a falhas bizantinas (BFT, Byzantine Fault
+Tolerance).
+
+Um dos riscos é o gasto duplo (double spending): tentar usar a mesma moeda em
+duas transações diferentes. O consenso define qual delas vale.
+
+
+O QUE UM BOM PROTOCOLO PRECISA GARANTIR
+
+- Segurança (safety): os nós honestos não confirmam informações conflitantes.
+- Vivacidade (liveness): a rede continua produzindo blocos.
+- Tolerância a falhas: funciona mesmo que parte dos nós falhe ou trapaceie.
+- Resistência a Sybil: criar milhares de identidades falsas não dá mais poder.
+  Por isso o peso de cada participante depende de algo difícil de falsificar,
+  como poder computacional ou moedas em staking.
+
+
+PRINCIPAIS PROTOCOLOS
+
+Proof of Work (PoW)
+Os mineradores competem para resolver um desafio matemático. Quem resolve
+primeiro propõe o bloco e recebe a recompensa. É seguro e testado há muitos
+anos, mas consome muita energia. Exemplo: Bitcoin. Veja mais em PoW.txt.
+
+Proof of Stake (PoS)
+Os validadores depositam moedas como garantia (staking) e são escolhidos para
+propor e confirmar blocos. Quem trapaceia pode perder parte do depósito
+(slashing). Gasta muito menos energia que o PoW. Exemplo: Ethereum, que trocou
+o PoW pelo PoS em 2022 (atualização conhecida como The Merge).
+
+Delegated Proof of Stake (DPoS)
+Os donos de moedas votam em um grupo pequeno de delegados, que produzem os
+blocos. É mais rápido, porém mais concentrado. Exemplo: TRON.
+
+Proof of Authority (PoA)
+Somente validadores aprovados e identificados produzem blocos. É rápido e
+barato, mas exige confiar nesses validadores. Comum em redes privadas e de
+teste.
+
+BFT clássico (PBFT, Tendermint/CometBFT)
+Os validadores votam em rodadas, e o bloco é confirmado quando mais de dois
+terços concordam. Tolera menos de um terço de participantes maliciosos.
+Exemplo: redes do ecossistema Cosmos.
+
+
+COMPARAÇÃO
+
+    Protocolo | Quem produz blocos       | Ponto forte      | Ponto fraco
+    ----------+--------------------------+------------------+----------------
+    PoW       | Mineradores              | Muito testado    | Alto consumo
+    PoS       | Validadores com stake    | Pouca energia    | Riqueza pesa
+    DPoS      | Delegados eleitos        | Rapidez          | Concentração
+    PoA       | Validadores autorizados  | Baixo custo      | Exige confiança
+    BFT       | Comitê de validadores    | Finalidade ágil  | Escala menos
+
+
+FORKS E FINALIDADE
+
+Às vezes dois blocos válidos surgem quase ao mesmo tempo, e a corrente se
+divide por um momento (fork). O protocolo tem uma regra para escolher qual
+ramo seguir. No Bitcoin, vale a cadeia com mais trabalho acumulado.
+
+                       +--> [ Bloco 3a ] --> [ Bloco 4 ]   (escolhido)
+    [ Bloco 2 ] -------+
+                       +--> [ Bloco 3b ]                   (descartado)
+
+Finalidade é o momento em que um bloco não pode mais ser revertido.
+
+- Probabilística: a cada novo bloco em cima, reverter fica mais difícil. É o
+  caso do Bitcoin, em que é comum esperar 6 confirmações.
+- Determinística (ou econômica): depois da votação dos validadores, o bloco é
+  considerado final. No Ethereum, isso leva cerca de 13 a 15 minutos; reverter
+  exigiria destruir uma enorme quantidade de ETH em stake.
+
+
+ATAQUE DE 51%
+
+No PoW, quem controla a maior parte do poder de mineração pode reorganizar
+blocos recentes e fazer gasto duplo. Ainda assim, não consegue gastar fundos
+de outras pessoas, pois não tem as chaves privadas delas. No PoS, o limite
+importante costuma ser outro: com mais de um terço do stake já é possível
+impedir a finalidade, e com dois terços é possível controlá-la.
+
+
+RESUMO
+
+O consenso permite que desconhecidos mantenham um mesmo registro sem um
+intermediário. Cada protocolo faz uma troca diferente entre segurança,
+velocidade, custo e descentralização.
