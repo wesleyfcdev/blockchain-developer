@@ -1,0 +1,150 @@
+Blockchain Interoperability
+
+Blockchain Interoperability (Interoperabilidade de Blockchains) é a capacidade
+de blockchains diferentes trocarem ativos, dados e mensagens entre si.
+
+
+POR QUE É DIFÍCIL
+
+Cada blockchain é um sistema isolado, com suas próprias regras, consenso,
+validadores e formato de dados. O Ethereum não sabe, por conta própria, o que
+aconteceu no Bitcoin, e vice-versa.
+
+    BLOCKCHAIN A            ?             BLOCKCHAIN B
+    regras de A    <----------------->    regras de B
+    nós de A                              nós de B
+
+Para ligar as duas, alguém ou alguma coisa precisa provar para a rede B que um
+evento realmente aconteceu na rede A. A pergunta central é: em quem, ou em quê,
+se confia para fazer essa prova?
+
+
+PARA QUE SERVE
+
+- Mover ativos de uma rede para outra.
+- Usar em uma rede um ativo que nasceu em outra, como Bitcoin no Ethereum.
+- Um contrato em uma rede acionar um contrato em outra.
+- Aproveitar redes com taxas menores ou mais rápidas.
+- Evitar que liquidez e usuários fiquem presos em "ilhas".
+
+
+FORMAS DE CONECTAR REDES
+
+1. Bridges (pontes)
+
+Ligam duas redes para transferir ativos ou mensagens. Os modelos mais comuns:
+
+- Lock and mint: o ativo é travado na rede de origem e uma representação dele é
+  criada na rede de destino. Na volta, a representação é queimada e o original
+  é liberado.
+
+    Rede A: trava 1 token   --->   Rede B: cria 1 token embrulhado
+    Rede A: libera 1 token  <---   Rede B: queima o token embrulhado
+
+- Burn and mint: o token é queimado em uma rede e criado de novo na outra.
+  Depende de o emissor do token permitir isso. Exemplo: o CCTP, da Circle, para
+  o USDC.
+- Pool de liquidez: há reservas nas duas redes. O usuário deposita em uma e
+  recebe o ativo que já existe na outra.
+
+2. Atomic swaps (trocas atômicas)
+
+Duas pessoas trocam ativos de redes diferentes sem intermediário. A troca é
+"atômica": ou acontece por completo, ou ninguém perde os fundos.
+
+Usa contratos HTLC (Hash Time-Locked Contract), que têm duas travas:
+
+- Hash: os fundos só saem para quem apresentar o segredo.
+- Tempo: se o prazo acabar, os fundos voltam para o dono.
+
+Exemplo:
+
+1. Ana cria um segredo e trava as moedas dela na rede A usando o hash dele.
+2. Bruno trava as moedas dele na rede B com o mesmo hash e um prazo menor.
+3. Ana revela o segredo para retirar as moedas na rede B.
+4. Bruno vê o segredo e o usa para retirar as moedas na rede A.
+
+3. Protocolos de mensagens
+
+Transportam mensagens entre redes, e não só moedas. Com eles, uma aplicação
+pode funcionar em várias redes. Exemplos: Chainlink CCIP, LayerZero e Wormhole.
+
+4. Redes feitas para interoperar
+
+- Cosmos: várias blockchains independentes se comunicam pelo IBC
+  (Inter-Blockchain Communication). Cada uma verifica a outra com um light
+  client, e programas chamados relayers carregam as mensagens.
+- Polkadot: várias parachains se ligam a uma cadeia central (Relay Chain), que
+  fornece segurança compartilhada. As mensagens usam o formato XCM.
+
+5. Exchanges centralizadas
+
+Na prática, muita gente troca de rede depositando em uma corretora e sacando em
+outra rede. É simples, mas exige confiar na empresa, que fica com a custódia.
+
+
+TOKENS EMBRULHADOS (WRAPPED TOKENS)
+
+É um token que representa um ativo de outra rede. Exemplo: o WBTC representa
+Bitcoin no Ethereum, na proporção de 1 para 1.
+
+O token embrulhado não é o ativo original. Ele só vale o mesmo enquanto a
+reserva existir e puder ser resgatada.
+
+
+QUEM CONFIRMA A MENSAGEM
+
+    Modelo          | Quem confere                    | Confiança exigida
+    ----------------+---------------------------------+----------------------
+    Custodial       | Uma empresa                     | Alta
+    Comitê/multisig | Um grupo de validadores         | Na maioria do grupo
+    Otimista        | Aceita, salvo contestação       | Em um observador
+                    |                                 | honesto
+    Light client    | A própria rede de destino       | No consenso da origem
+    Provas ZK       | Um contrato confere a prova     | Na criptografia e no
+                    | matemática                      | código
+
+Quanto menos se depende de terceiros, melhor para a segurança, mas a solução
+costuma ser mais cara ou mais complexa de construir.
+
+
+RISCOS
+
+As bridges costumam guardar muito dinheiro travado, por isso são um alvo
+frequente. Alguns ataques conhecidos (valores aproximados):
+
+    Ataque   | Ano  | Perda           | Causa principal
+    ---------+------+-----------------+-----------------------------------
+    Ronin    | 2022 | US$ 620 milhões | Chaves de validadores roubadas
+    Wormhole | 2022 | US$ 320 milhões | Falha na verificação de assinatura
+    Nomad    | 2022 | US$ 190 milhões | Erro que aceitava mensagens falsas
+
+Outros riscos:
+
+- Poucos validadores controlando a ponte.
+- Falhas nos contratos inteligentes.
+- O token embrulhado perder a paridade com o original.
+- Uma reorganização na rede de origem desfazer um depósito já aceito no
+  destino.
+
+
+CUIDADOS ANTES DE USAR UMA BRIDGE
+
+- Entre pelo site oficial e confira o endereço.
+- Veja quem valida as transferências e se o código foi auditado.
+- Confira a rede de destino e qual token será recebido.
+- Teste primeiro com um valor pequeno.
+- Revise as autorizações (approve) que conceder.
+
+
+RESUMO
+
+- Interoperabilidade é a comunicação entre blockchains diferentes.
+- Bridges, atomic swaps, protocolos de mensagens e redes como Cosmos e Polkadot
+  são as principais formas de fazer isso.
+- Um token embrulhado representa um ativo de outra rede, mas não é o original.
+- Cada solução tem um modelo de confiança: pergunte sempre quem confirma as
+  mensagens.
+
+Veja mais em redes-blockchain.txt, operacoes-basicas-em-blockchain.txt e
+protocolos-de-consenso.txt.
