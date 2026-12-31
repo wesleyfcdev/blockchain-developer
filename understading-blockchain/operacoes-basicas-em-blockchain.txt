@@ -1,0 +1,135 @@
+Basic Blockchain Operations
+
+Basic Blockchain Operations (Operações Básicas em Blockchain) são as ações do
+dia a dia em uma blockchain: criar uma carteira, consultar dados, enviar
+transações, chamar contratos e acompanhar a confirmação.
+
+
+LEITURA E ESCRITA
+
+Toda operação é de um destes dois tipos:
+
+- Leitura: só consulta dados, como ver um saldo. Não muda nada, não precisa de
+  assinatura e não paga taxa na rede.
+- Escrita: muda o estado da blockchain, como enviar moedas. Precisa de
+  assinatura, paga taxa e espera entrar em um bloco.
+
+Uma blockchain é, na prática, "somente acréscimo": não existe editar nem apagar
+o que já foi registrado. Para corrigir um erro, envia-se uma nova transação.
+
+
+1. CRIAR UMA CARTEIRA
+
+A carteira guarda as chaves que controlam os ativos. As moedas ficam registradas
+na blockchain, não dentro da carteira.
+
+    Chave privada ---> Chave pública ---> Endereço
+
+- Chave privada: serve para assinar. Quem a tem controla os fundos.
+- Chave pública: derivada da privada; permite conferir as assinaturas.
+- Endereço: derivado da chave pública; é o que se compartilha para receber.
+- Seed phrase (frase de recuperação): em geral 12 ou 24 palavras que permitem
+  recuperar a carteira.
+
+O caminho é de mão única: não dá para descobrir a chave privada a partir do
+endereço. Nunca compartilhe a chave privada nem a seed phrase.
+
+
+2. CONSULTAR DADOS
+
+É possível consultar saldos, transações, blocos e dados de contratos:
+
+- Pela própria carteira.
+- Por um explorador de blocos, como o Etherscan (Ethereum) ou o mempool.space
+  (Bitcoin).
+- Por código, conectando-se a um nó por um endereço RPC.
+
+Há dois modelos para registrar saldos:
+
+- UTXO (Bitcoin): o saldo é a soma das "saídas não gastas" que o usuário pode
+  usar, parecido com as notas em uma carteira.
+- Contas (Ethereum): cada endereço tem um saldo, parecido com uma conta
+  bancária.
+
+
+3. ENVIAR UMA TRANSAÇÃO
+
+1. Criar: informar destinatário, valor e taxa.
+2. Assinar: a carteira usa a chave privada. A chave não é enviada à rede.
+3. Transmitir (broadcast): a transação assinada vai para um nó, que a repassa.
+4. Validar: os nós conferem assinatura, saldo e regras.
+5. Esperar na mempool: a fila de transações pendentes.
+6. Incluir em um bloco: feito por um minerador (PoW) ou validador (PoS).
+7. Confirmar: cada bloco novo em cima aumenta a segurança.
+
+    Criar -> Assinar -> Transmitir -> Mempool -> Bloco -> Confirmação
+
+No Ethereum, cada transação tem um nonce, um contador por conta. Ele define a
+ordem das transações e impede que a mesma seja executada duas vezes.
+
+
+4. PAGAR TAXAS
+
+A taxa paga o uso da rede e, quando há muita procura, ajuda a decidir quais
+transações entram primeiro.
+
+- Bitcoin: a taxa depende principalmente do tamanho da transação em bytes
+  virtuais (sat/vB), não do valor enviado.
+- Ethereum: a taxa depende do gas, a medida do trabalho computacional.
+
+    Taxa total = gas usado x (taxa base + taxa de prioridade)
+
+Exemplo ilustrativo de uma transferência simples de ETH, com preço total de
+10 gwei por unidade de gas:
+
+    21.000 x 10 gwei = 210.000 gwei = 0,00021 ETH
+
+Uma transação que falha durante a execução no Ethereum também paga o gas que
+consumiu.
+
+
+5. ACOMPANHAR A TRANSAÇÃO
+
+Cada transação tem um identificador, o hash (ou TXID), usado para acompanhá-la.
+
+    Status     | Significado
+    -----------+--------------------------------------------------
+    Pendente   | Ainda aguarda entrar em um bloco
+    Confirmada | Já está em um bloco
+    Final      | Reverter se tornou impraticável
+    Falhou     | Entrou no bloco, mas a execução foi revertida
+
+- No Bitcoin, é comum esperar 6 confirmações (cerca de 1 hora) para valores
+  altos.
+- No Ethereum, a finalidade costuma levar cerca de 13 minutos.
+
+
+6. USAR CONTRATOS INTELIGENTES
+
+Contratos inteligentes (smart contracts) são programas que rodam na blockchain.
+
+- Deploy: publicar o contrato. É uma escrita e o contrato ganha um endereço.
+- Call: executar uma função só para ler. Não paga taxa quando feita fora de uma
+  transação.
+- Send: executar uma função que altera o estado. Precisa de transação e gas.
+- Eventos: registros emitidos pelo contrato, que aplicações podem escutar.
+
+
+CUIDADOS ANTES DE ENVIAR
+
+- Confira o endereço completo: em geral, não há como desfazer o envio.
+- Confira a rede: mainnet e testnet são diferentes.
+- Leia o que está assinando, principalmente autorizações (approve) para
+  contratos gastarem seus tokens.
+- Para aprender, use uma testnet, como a Sepolia.
+
+
+RESUMO
+
+- Leituras consultam dados; escritas mudam o estado e pagam taxa.
+- A chave privada assina; o endereço recebe.
+- Uma transação passa por assinatura, transmissão, mempool, bloco e
+  confirmação.
+- O que é registrado não é editado nem apagado.
+
+Veja mais em redes-blockchain.txt, criptografia-e-hashing.txt e PoS.txt.
