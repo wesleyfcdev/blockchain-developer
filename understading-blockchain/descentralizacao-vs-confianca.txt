@@ -1,0 +1,110 @@
+Decentralization vs. Trust
+
+Decentralization vs. Trust (Descentralização x Confiança) trata de uma pergunta:
+em quem, ou em quê, você precisa confiar para usar um sistema? A blockchain não
+acaba com a confiança. Ela muda o lugar onde a confiança está: em vez de
+depender de um intermediário, você depende de regras abertas, criptografia e de
+uma rede com muitos participantes.
+
+
+O QUE É CONFIANÇA
+
+Confiar é aceitar o risco de que outra parte aja como esperado, sem que você
+possa controlar ou conferir tudo. Ao usar um banco, você confia que ele:
+
+- vai registrar o seu saldo corretamente;
+- vai deixar você movimentar o dinheiro;
+- não vai usar os seus dados ou fundos de forma indevida;
+- vai proteger os sistemas contra invasões e falhas.
+
+
+MODELO BASEADO EM CONFIANÇA x MODELO BASEADO EM VERIFICAÇÃO
+
+    COM INTERMEDIÁRIO
+
+    Ana ---> [ BANCO ] ---> Bruno
+    O banco confere, registra e autoriza.
+
+    COM BLOCKCHAIN
+
+    Ana ---> [ REDE DE NÓS ] ---> Bruno
+    Muitos nós conferem a transação seguindo as mesmas regras.
+
+- Com intermediário: você acredita no registro de quem controla o sistema.
+- Com blockchain: você (ou o seu nó) pode conferir o registro por conta própria.
+
+Uma frase comum nesse meio resume a ideia: "Don't trust, verify" (não confie,
+verifique).
+
+
+"TRUSTLESS" NÃO SIGNIFICA "SEM CONFIANÇA NENHUMA"
+
+O termo trustless quer dizer que não é preciso confiar em uma pessoa ou empresa
+específica para que as regras sejam cumpridas. Ainda assim, você confia em:
+
+- Criptografia: que os algoritmos continuem seguros.
+- Software: que o programa faça o que promete e não tenha falhas graves.
+- Maioria honesta: que ninguém controle a maior parte do poder de mineração
+  (Proof of Work) ou do valor em staking (Proof of Stake).
+- Incentivos: que ser honesto continue sendo mais vantajoso do que trapacear.
+- Você mesmo: que vai guardar bem a sua chave privada.
+
+
+A RELAÇÃO ENTRE DESCENTRALIZAÇÃO E CONFIANÇA
+
+Em geral, quanto mais descentralizada é a rede, menos você depende da boa
+vontade de um único participante. Quanto mais o controle se concentra, mais a
+rede se parece com um sistema tradicional, em que é preciso confiar em quem
+manda.
+
+
+ONDE A CONFIANÇA REAPARECE
+
+- Corretoras (exchanges): se ela guarda as suas chaves, é ela quem controla as
+  moedas. Daí a frase "not your keys, not your coins".
+- Oráculos: levam dados do mundo real (preços, clima, resultados) para os
+  smart contracts. Se o dado estiver errado, o contrato age com base no erro.
+- Bridges: ligam uma blockchain a outra e, muitas vezes, dependem de um grupo
+  pequeno de validadores.
+- Smart contracts: quem não sabe ler o código confia em quem o escreveu ou
+  auditou.
+- Stablecoins lastreadas em reservas: confia-se que o emissor realmente tem o
+  dinheiro que diz ter.
+- Carteiras e sites: o aplicativo usado para assinar transações também precisa
+  ser confiável.
+
+A blockchain garante que o registro segue as regras, mas não garante que uma
+informação vinda de fora seja verdadeira. Se alguém registrar um dado falso,
+ele ficará guardado do mesmo jeito.
+
+
+O QUE SE GANHA E O QUE SE PERDE
+
+Com menos intermediários:
+
+- Menos risco de bloqueio ou censura por uma única entidade.
+- Mais transparência, porque os dados podem ser conferidos.
+- Mais controle sobre os próprios fundos.
+
+Em troca:
+
+- Mais responsabilidade: perder a chave privada pode significar perder tudo.
+- Menos proteção: em geral, não há suporte nem botão de "desfazer".
+- Menos velocidade e mais custo para manter muitas cópias e verificações.
+
+
+QUANDO FAZ SENTIDO
+
+Descentralizar costuma valer a pena quando as partes não se conhecem ou não
+confiam umas nas outras, e não querem que uma delas controle o registro.
+
+Se já existe uma entidade em que todos confiam e que resolve bem o problema, um
+banco de dados comum tende a ser mais simples, rápido e barato.
+
+
+RESUMO
+
+- A blockchain redistribui a confiança; não a elimina.
+- Confiar em uma autoridade dá lugar a verificar regras.
+- A descentralização reduz a dependência de um único participante.
+- Antes de usar um serviço, vale perguntar: em quem estou confiando aqui?
