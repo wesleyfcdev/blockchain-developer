@@ -1,0 +1,126 @@
+Proof of Stake (PoS)
+
+Proof of Stake (Prova de Participação) é um mecanismo de consenso em que o
+direito de propor e confirmar blocos depende de moedas depositadas como
+garantia (o stake). Em vez de gastar poder de processamento, como no Proof of
+Work, o participante coloca o próprio dinheiro em jogo: se agir corretamente,
+é recompensado; se trapacear, pode perder parte dele.
+
+
+COMO FUNCIONA
+
+1. Quem quer participar deposita moedas na rede e se torna um validador.
+2. O protocolo escolhe um validador para propor o próximo bloco. A escolha é
+   pseudoaleatória e, em geral, quem tem mais stake tem mais chance.
+3. O validador escolhido monta o bloco com transações da mempool e o envia à
+   rede.
+4. Outros validadores conferem o bloco e votam nele (atestação).
+5. Quando validadores que somam pelo menos dois terços do stake concordam, o
+   bloco avança até ser considerado final.
+
+
+UM EXEMPLO SIMPLES
+
+Imagine uma rede com três validadores:
+
+    Validador | Stake     | Chance de propor o bloco
+    ----------+-----------+--------------------------
+    Ana       | 50 moedas | 50%
+    Bruno     | 30 moedas | 30%
+    Carla     | 20 moedas | 20%
+
+Os valores são ilustrativos. Ana tem mais chance, mas não é escolhida sempre.
+
+
+PoS NO ETHEREUM
+
+O Ethereum trocou o PoW pelo PoS em setembro de 2022, na atualização chamada
+The Merge. A troca reduziu o consumo de energia da rede em mais de 99%.
+
+- São necessários pelo menos 32 ETH para ativar um validador. Desde a
+  atualização Pectra (2025), um validador pode acumular até 2048 ETH.
+- O tempo é dividido em slots de 12 segundos. Cada slot tem um validador
+  escolhido para propor o bloco.
+- 32 slots formam uma época (cerca de 6,4 minutos).
+- A finalidade costuma levar duas épocas, cerca de 13 minutos.
+
+
+RECOMPENSAS DOS VALIDADORES
+
+- Moedas novas emitidas pelo protocolo por propor blocos e votar corretamente.
+- Taxas de prioridade (gorjetas) das transações.
+- MEV: ganho extra ligado à escolha e à ordem das transações no bloco.
+
+No Ethereum, a taxa base de cada transação é queimada, ou seja, não vai para o
+validador.
+
+
+PENALIDADES E SLASHING
+
+Há duas situações diferentes:
+
+- Penalidade por ausência: o validador fica offline ou vota atrasado e perde um
+  pouco do stake. É uma punição leve.
+- Slashing: o validador faz algo que ataca a rede, como propor dois blocos no
+  mesmo slot ou assinar votos contraditórios. Ele perde parte do stake e é
+  expulso. A perda é maior quando muitos validadores são punidos na mesma época.
+
+Se a rede passa muito tempo sem conseguir finalizar blocos, os validadores
+ausentes perdem stake cada vez mais rápido (inactivity leak), até que os ativos
+voltem a somar dois terços.
+
+
+FORMAS DE PARTICIPAR
+
+- Staking solo: a pessoa roda o próprio validador. Dá mais controle, mas exige
+  o valor mínimo, um computador sempre ligado e conhecimento técnico.
+- Delegação: o dono das moedas delega o stake a um validador e divide as
+  recompensas. Comum em redes como Cardano, Solana e Cosmos.
+- Pools de staking: várias pessoas juntam moedas para participar.
+- Liquid staking: quem deposita recebe um token que representa o stake e pode
+  ser usado em outros lugares. Exemplo: Lido (stETH).
+- Exchanges: a corretora faz o staking pelo cliente e fica com a custódia.
+
+
+ATAQUES E RISCOS
+
+- Mais de um terço do stake: o atacante pode impedir a finalidade.
+- Mais de dois terços do stake: o atacante pode controlar a finalidade e
+  decidir quais blocos são confirmados.
+- Nothing at stake: como votar não gasta energia, um validador poderia apoiar
+  vários ramos de um fork ao mesmo tempo. O slashing serve para impedir isso.
+- Long range attack: alguém usa chaves antigas, de quem já retirou o stake,
+  para criar uma história alternativa da corrente. A defesa é os nós partirem
+  de um ponto recente e confiável (checkpoint).
+
+
+VANTAGENS
+
+- Consome muito menos energia que o PoW.
+- Não exige equipamentos de mineração especializados.
+- Permite punir o atacante dentro do próprio protocolo, com o slashing.
+- Oferece finalidade econômica: reverter um bloco final custa muito caro.
+
+
+DESVANTAGENS
+
+- Quem tem mais moedas recebe mais recompensas em valor absoluto.
+- O stake pode se concentrar em grandes pools e corretoras.
+- O protocolo é mais complexo que o PoW.
+- As moedas em staking podem ficar presas por um período antes do saque.
+- Há risco de perder dinheiro por slashing ou por falhas em serviços de
+  terceiros.
+
+
+PROOF OF STAKE x PROOF OF WORK
+
+    Característica       | PoW                     | PoS
+    ---------------------+-------------------------+------------------------
+    Quem produz blocos   | Mineradores             | Validadores
+    O que dá o direito   | Poder de processamento  | Moedas em stake
+    Consumo de energia   | Alto                    | Baixo
+    Equipamento          | ASICs (no Bitcoin)      | Computador comum
+    Punição por fraude   | Trabalho desperdiçado   | Perda do stake
+    Exemplo              | Bitcoin                 | Ethereum
+
+Veja mais em PoW.txt e protocolos-de-consenso.txt.
