@@ -1,0 +1,153 @@
+Decentralized Storage
+
+Decentralized Storage (Armazenamento Descentralizado) é guardar arquivos
+distribuídos entre vários computadores de uma rede, em vez de em servidores de
+uma única empresa.
+
+
+CENTRALIZADO X DESCENTRALIZADO
+
+    CENTRALIZADO                      DESCENTRALIZADO
+
+      usuário                              nó ---- nó
+         |                                /  \    /
+      servidor da empresa        usuário --   nó
+                                          \  /    \
+                                           nó ---- nó
+
+No modelo centralizado (Google Drive, Dropbox, AWS S3), a empresa decide as
+regras. Se o servidor cair, a conta for bloqueada ou o serviço acabar, o acesso
+ao arquivo pode ser perdido.
+
+No modelo descentralizado, cópias ou pedaços do arquivo ficam em vários nós.
+A falha de um nó não derruba o sistema, desde que outros ainda tenham os dados.
+
+
+POR QUE NÃO GUARDAR TUDO NA BLOCKCHAIN
+
+Todos os nós completos processam e armazenam o que vai para a blockchain. Isso
+é seguro, mas muito caro. No Ethereum, gravar 32 bytes novos no storage de um
+contrato custa cerca de 20.000 de gas. Um arquivo de 1 MB passaria de 600
+milhões de gas, muito mais do que cabe em um bloco.
+
+Por isso o padrão é separar:
+
+    ARQUIVO  ------------>  rede de armazenamento (off-chain)
+       |
+       +-- hash / CID --->  blockchain (on-chain)
+
+A blockchain guarda só o identificador. Quem baixa o arquivo calcula o hash e
+confere se o conteúdo é o mesmo.
+
+
+COMO FUNCIONA
+
+1. Divisão: o arquivo é quebrado em pedaços (chunks).
+2. Identificação: cada pedaço recebe um hash.
+3. Distribuição: os pedaços são espalhados entre os nós.
+4. Redundância: há cópias extras, para o caso de alguns nós saírem.
+5. Recuperação: o usuário busca os pedaços, verifica os hashes e remonta o
+   arquivo.
+
+Duas formas de criar redundância:
+
+- Replicação: várias cópias completas. Simples, mas gasta mais espaço.
+- Erasure coding: o arquivo vira vários fragmentos, e basta uma parte deles
+  para reconstruí-lo. Por exemplo, 10 de um total de 30.
+
+
+ENDEREÇAMENTO POR CONTEÚDO
+
+Na web comum, o endereço diz ONDE o arquivo está:
+
+    https://exemplo.com/foto.png
+
+No armazenamento por conteúdo, o endereço diz O QUE o arquivo é. Ele é gerado
+a partir do hash do conteúdo e se chama CID (Content Identifier):
+
+    ipfs://<CID>
+
+Consequências:
+
+- Se o conteúdo mudar, o CID muda.
+- Qualquer nó que tenha o arquivo pode entregá-lo.
+- Para "atualizar", publica-se um arquivo novo, com um CID novo.
+
+
+PRINCIPAIS PROJETOS
+
+IPFS (InterPlanetary File System)
+Protocolo para endereçar e compartilhar arquivos entre nós. Não tem pagamento
+embutido e não garante que o arquivo continue disponível. Para isso, algum nó
+precisa mantê-lo fixado (pinning), por conta própria ou por um serviço como o
+Pinata.
+
+Filecoin
+Mercado de armazenamento ligado ao IPFS. O usuário paga provedores, que
+precisam provar que guardam os dados:
+- Proof of Replication: prova que existe uma cópia única dos dados.
+- Proof of Spacetime: prova que os dados continuam guardados ao longo do tempo.
+
+Arweave
+Focado em armazenamento permanente. Paga-se uma única vez, e parte do valor
+forma um fundo para pagar quem guarda os dados no futuro.
+
+Storj e Sia
+Armazenamento em nuvem descentralizado, com arquivos criptografados e divididos
+em fragmentos.
+
+Swarm
+Rede de armazenamento criada dentro do ecossistema Ethereum.
+
+
+INCENTIVOS
+
+Ninguém guarda arquivos dos outros de graça por muito tempo. As redes usam:
+
+- Pagamento em tokens para quem armazena.
+- Provas criptográficas de que os dados ainda existem.
+- Garantia em depósito (colateral), que pode ser perdida (slashing) se o
+  provedor falhar.
+
+
+USOS NA WEB3
+
+- Imagens e metadados de NFTs.
+- Front-end de dApps.
+- Documentos e registros que precisam de prova de integridade.
+- Backups e arquivos históricos.
+- Dados de DAOs, como propostas e anexos.
+
+Exemplo com NFT: o token fica na blockchain e aponta para os metadados, que
+apontam para a imagem.
+
+    NFT (on-chain) ---> metadados.json (IPFS) ---> imagem (IPFS)
+
+Se o link apontar para um servidor comum, o dono do servidor pode trocar ou
+apagar a imagem, mesmo que o NFT continue existindo.
+
+
+VANTAGENS
+
+- Sem ponto único de falha.
+- Mais resistência à censura.
+- Integridade verificável pelo hash.
+- Pode ser mais barato que a nuvem tradicional, dependendo da rede.
+
+
+DESAFIOS
+
+- Disponibilidade: se ninguém guardar o arquivo, ele some.
+- Privacidade: em redes abertas, quem tiver o CID pode baixar o arquivo.
+  Dados sensíveis devem ser criptografados ANTES do envio.
+- Remoção: é difícil apagar algo que já foi copiado por outros nós.
+- Velocidade: a busca pode ser mais lenta que em um servidor ou CDN.
+- Chaves: se o usuário perder a chave de criptografia, perde o acesso.
+
+
+RESUMO
+
+O arquivo fica na rede de armazenamento, e o hash fica na blockchain. O hash
+garante que o conteúdo não foi alterado, mas não garante que o arquivo continue
+disponível. Para isso, é preciso alguém guardando os dados, normalmente em
+troca de pagamento.
