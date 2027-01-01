@@ -1,0 +1,154 @@
+Mining and Incentive Models
+
+Mining and Incentive Models (Modelos de Mineração e Incentivo) são as regras que
+definem quem produz os blocos de uma blockchain, o que essa pessoa ganha por
+isso e o que ela perde se tentar trapacear. Como não há uma empresa pagando
+funcionários, a própria rede precisa tornar vantajoso colaborar com ela.
+
+
+POR QUE EXISTEM INCENTIVOS
+
+- Pagar quem gasta recursos (energia, equipamentos ou moedas travadas).
+- Tornar o comportamento honesto mais lucrativo que o ataque.
+- Distribuir moedas novas sem um emissor central.
+- Definir a prioridade das transações quando o espaço no bloco é disputado.
+
+    Segurança da rede ≈ custo de atacar > ganho esperado com o ataque
+
+Incentivos não tornam o ataque impossível, apenas pouco vantajoso.
+
+
+DE ONDE VEM A RECOMPENSA
+
+- Subsídio do bloco: moedas novas criadas pelo protocolo.
+- Taxas de transação: pagas por quem usa a rede.
+- MEV (valor máximo extraível): ganho extra obtido ao escolher, incluir ou
+  ordenar transações dentro do bloco.
+
+No Bitcoin, a primeira transação do bloco, chamada coinbase, entrega o subsídio
+e as taxas ao minerador. Essas moedas só podem ser gastas depois de 100
+confirmações.
+
+
+HALVING E LIMITE DE EMISSÃO
+
+O subsídio do Bitcoin cai pela metade a cada 210 mil blocos, cerca de quatro
+anos:
+
+    Período        | Subsídio por bloco
+    ---------------+-------------------
+    2009 a 2012    | 50 BTC
+    2012 a 2016    | 25 BTC
+    2016 a 2020    | 12,5 BTC
+    2020 a 2024    | 6,25 BTC
+    Desde 2024     | 3,125 BTC
+
+O total nunca passa de 21 milhões, e a emissão deve acabar por volta de 2140.
+Conforme o subsídio diminui, as taxas precisam sustentar a segurança. Se elas
+não forem suficientes, minerar fica menos atraente e atacar fica mais barato.
+
+
+MODELOS DE EMISSÃO
+
+- Limite fixo: há um máximo de unidades (Bitcoin).
+- Emissão contínua: sempre há moedas novas. A Dogecoin emite 10 mil DOGE por
+  bloco, e a Monero mantém uma emissão residual (tail emission) de 0,6 XMR.
+- Emissão com queima: parte das taxas é destruída. No Ethereum, desde a
+  EIP-1559 (2021), a taxa base é queimada e a gorjeta vai para o validador.
+
+
+EQUIPAMENTOS DE MINERAÇÃO (PoW)
+
+    Equipamento | Características
+    ------------+------------------------------------------------------------
+    CPU         | Processador comum; ainda usado na Monero (RandomX)
+    GPU         | Placa de vídeo; flexível, serve para vários algoritmos
+    FPGA        | Chip reprogramável; meio-termo entre GPU e ASIC
+    ASIC        | Chip feito para um algoritmo; muito mais eficiente e caro
+
+Algoritmos "resistentes a ASIC" tentam permitir que mais pessoas participem.
+
+
+FORMAS DE MINERAR
+
+- Solo: o minerador trabalha sozinho e fica com toda a recompensa, mas pode
+  passar muito tempo sem encontrar um bloco.
+- Pool: vários mineradores somam poder de processamento e dividem os ganhos.
+- Nuvem (cloud mining): aluga-se poder de processamento de uma empresa. Há
+  muitos golpes nessa área.
+- Mineração combinada (merged mining): o mesmo trabalho protege mais de uma
+  rede, como Litecoin e Dogecoin.
+
+
+COMO OS POOLS PAGAM
+
+Cada minerador envia shares: hashes que atendem a um alvo mais fácil que o da
+rede. Eles servem para medir quanto trabalho cada um fez.
+
+    Modelo | Como paga                              | Quem assume o risco
+    -------+----------------------------------------+---------------------
+    PPS    | Valor fixo por share                   | O pool
+    FPPS   | PPS mais uma estimativa das taxas      | O pool
+    PPLNS  | Divide quando o pool acha um bloco,    | Os mineradores
+           | conforme as últimas N shares           |
+
+O pool cobra uma porcentagem. Poucos pools grandes concentram boa parte do poder
+de processamento, o que preocupa a descentralização.
+
+
+LUCRATIVIDADE
+
+    Lucro = recompensas recebidas - energia - equipamento - taxas do pool
+
+A receita depende da sua fatia do poder de processamento total:
+
+    Bitcoin: cerca de 144 blocos por dia x 3,125 BTC = 450 BTC por dia
+    Com 0,001% do hashrate: cerca de 0,0045 BTC por dia (sem contar as taxas)
+
+Pesam no resultado o preço da moeda, o preço da energia, a dificuldade, a
+eficiência do equipamento e o halving. Hashrate é a quantidade de hashes
+calculados por segundo.
+
+
+OUTROS MODELOS DE PARTICIPAÇÃO
+
+- Proof of Stake (PoS): validadores travam moedas como garantia e recebem
+  recompensas. Quem trapaceia pode perder parte delas (slashing). No Ethereum,
+  um validador precisa de pelo menos 32 ETH.
+- Delegated Proof of Stake (DPoS): quem tem moedas vota em delegados que
+  produzem os blocos e pode receber parte das recompensas.
+- Staking em pool e staking líquido: permitem participar com menos moedas. No
+  líquido, o usuário recebe um token que representa o valor depositado.
+- Proof of Capacity ou Space: usa espaço em disco no lugar de processamento
+  (Chia).
+- Armazenamento: a rede paga quem guarda arquivos e prova que os mantém
+  (Filecoin).
+
+
+PENALIDADES
+
+- PoW: um bloco inválido é rejeitado, e a energia gasta nele é perdida.
+- PoS: além de perder recompensas, o validador pode sofrer slashing, por exemplo
+  ao assinar dois blocos diferentes para a mesma posição.
+
+
+PROBLEMAS DE INCENTIVO
+
+- Centralização: a economia de escala favorece quem tem energia barata e muito
+  capital.
+- Selfish mining: minerador esconde blocos encontrados para sair na frente dos
+  outros.
+- MEV: pode prejudicar usuários, como no ataque sanduíche, em que alguém negocia
+  antes e depois da transação da vítima.
+- Nothing at stake: em PoS sem penalidades, apoiar várias versões da corrente
+  não custaria nada. O slashing combate isso.
+
+
+RESUMO
+
+- A rede paga quem a protege com moedas novas, taxas e, às vezes, MEV.
+- No PoW o custo é energia e equipamento; no PoS, o capital travado.
+- Pools tornam a renda mais previsível, mas concentram poder.
+- Com menos subsídio, as taxas ganham importância.
+
+Veja mais em PoW.txt, PoS.txt, protocolos-de-consenso.txt e criptomoedas.txt.
