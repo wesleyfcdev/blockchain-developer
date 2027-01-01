@@ -1,0 +1,142 @@
+Cryptowallets
+
+Cryptowallets (Carteiras de criptomoedas) são programas ou dispositivos que
+guardam as chaves privadas e permitem assinar transações.
+
+A carteira não guarda moedas. Os saldos ficam registrados na blockchain; o que
+a carteira guarda é a chave que permite movimentá-los.
+
+
+CHAVES E ENDEREÇO
+
+    Frase de recuperação ---> Chaves privadas ---> Chaves públicas ---> Endereços
+
+- Chave privada: número secreto que assina as transações. Quem a tem controla
+  os fundos.
+- Chave pública: calculada a partir da privada; serve para conferir a
+  assinatura.
+- Endereço: versão resumida, geralmente derivada do hash da chave pública. É o
+  que se compartilha para receber.
+
+O caminho só funciona em um sentido: pelo endereço não é viável descobrir a
+chave privada.
+
+
+FRASE DE RECUPERAÇÃO (SEED PHRASE)
+
+É uma sequência de 12 ou 24 palavras, gerada por muitas carteiras, a partir da
+qual as chaves são recriadas.
+
+- BIP-39 define a lista de palavras e como elas viram uma semente.
+- Carteiras HD (hierárquicas determinísticas, BIP-32) geram muitas chaves e
+  endereços a partir de uma única semente. Um só backup cobre todos.
+- Quem tem a frase tem os fundos. Nunca a digite em sites nem a envie a alguém.
+- Se o aparelho quebrar, a frase permite restaurar a carteira em outro.
+- Algumas carteiras aceitam uma senha extra (passphrase). Sem ela, a frase
+  sozinha abre uma carteira diferente.
+
+
+COMO ENVIAR E RECEBER
+
+Receber: compartilhe o endereço da rede correta.
+
+Enviar:
+
+    Monta a transação ---> Assina com a chave privada ---> Envia à rede
+                                                                |
+                                  Confirmada em um bloco <--- Nós validam
+
+- Envio paga taxa de rede, cobrada na moeda nativa (no Ethereum, em ETH, mesmo
+  ao enviar um token).
+- Confira o endereço inteiro e a rede antes de assinar. Em geral não há como
+  desfazer.
+
+
+TIPOS DE CARTEIRA
+
+Pela conexão:
+
+- Hot wallet: chaves em um aparelho conectado à internet. Prática para o dia a
+  dia e mais exposta a ataques.
+- Cold wallet: chaves fora da internet. Indicada para guardar valores maiores.
+
+Pelo formato:
+
+    Tipo      | Onde fica                      | Exemplos
+    ----------+--------------------------------+----------------------
+    Extensão  | No navegador                   | MetaMask, Phantom
+    Celular   | Em um aplicativo               | Trust Wallet
+    Desktop   | Em um programa no computador   | Electrum, Sparrow
+    Hardware  | Em um dispositivo dedicado     | Ledger, Trezor
+    Papel     | Chave ou frase impressa        | -
+
+A carteira de hardware assina a transação dentro do próprio dispositivo: a
+chave privada não vai para o computador.
+
+Carteira de papel é pouco recomendada hoje: é fácil perder, danificar ou expor
+a chave na hora de criar e de usar.
+
+
+CUSTODIAL x AUTOCUSTÓDIA
+
+- Custodial: uma empresa, como uma corretora, guarda as chaves. Dá para
+  recuperar a conta com suporte, mas há risco de bloqueio, invasão ou falência.
+- Autocustódia (non-custodial): só você tem as chaves. Há mais controle e mais
+  responsabilidade; sem a frase de recuperação não há suporte que resolva.
+
+Há uma frase comum sobre isso: "not your keys, not your coins" (sem as chaves,
+as moedas não são suas).
+
+
+OUTROS MODELOS
+
+- Multisig: exige várias assinaturas, por exemplo 2 de 3. Perder ou vazar uma
+  chave não basta para perder os fundos. Útil para empresas e DAOs.
+- MPC: a chave é dividida em partes que assinam em conjunto, sem juntá-las em
+  um só lugar.
+- Carteira de contrato inteligente (account abstraction, ERC-4337): a conta é
+  um contrato e pode ter recuperação social, limites de gasto e terceiros
+  pagando a taxa.
+- Somente leitura (watch-only): mostra saldos e histórico, mas não assina.
+
+
+CARTEIRAS E dAPPS
+
+Na Web3, a carteira também funciona como login: o usuário conecta a carteira e
+assina uma mensagem para provar que controla o endereço.
+
+- Conectar: mostra o endereço ao site.
+- Assinar mensagem: prova autoria e não paga taxa, mas pode autorizar ações.
+- Assinar transação: altera o estado da blockchain.
+- Aprovação (approve): permite que um contrato gaste seus tokens. Evite limite
+  ilimitado e revogue o que não usa mais.
+
+WalletConnect é um protocolo que liga carteiras de celular a dApps, muitas
+vezes por QR code.
+
+
+SEGURANÇA
+
+- Anote a frase de recuperação offline e guarde em local seguro. Evite foto,
+  e-mail ou nuvem.
+- Baixe carteiras somente de fontes oficiais.
+- Compre carteira de hardware do fabricante ou de revendedor autorizado, e
+  desconfie de uma que já venha com a frase pronta.
+- Desconfie de "suporte" que pede a frase. Suporte legítimo não pede.
+- Leia o que vai assinar.
+- Cuidado com address poisoning: o golpista envia transações de um endereço
+  parecido com um que você usa, esperando que você copie o errado.
+- Separe carteiras: uma para uso diário e outra para guardar.
+- Ao mandar um valor alto, faça antes um envio pequeno de teste.
+
+
+RESUMO
+
+- A carteira guarda chaves; as moedas ficam registradas na blockchain.
+- A frase de recuperação recria a carteira e deve ser secreta.
+- Hot é prática; cold é mais protegida.
+- Na custodial, outro guarda as chaves; na autocustódia, você.
+- A maioria das precauções é conferir antes de assinar e proteger a frase.
+
+Veja mais em criptomoedas.txt, criptografia-e-hashing.txt e
+operacoes-basicas-em-blockchain.txt.
