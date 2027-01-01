@@ -1,0 +1,156 @@
+Cryptocurrencies
+
+Cryptocurrencies (Criptomoedas) são ativos digitais que usam criptografia e, em
+geral, uma blockchain para registrar quem tem o quê e permitir transferências
+sem depender de um banco.
+
+O Bitcoin, descrito em 2008 por Satoshi Nakamoto (pseudônimo) e lançado em
+2009, foi a primeira criptomoeda descentralizada.
+
+
+COMO FUNCIONA
+
+Não existe um arquivo que seja "a moeda". A blockchain guarda os registros, e a
+chave privada permite movimentar o que está no seu endereço.
+
+    Alice assina ---> Rede valida ---> Transação entra em um bloco ---> Bob recebe
+
+- A assinatura digital prova que quem envia tem a chave.
+- Os nós conferem as regras e impedem o gasto duplo (usar a mesma moeda duas
+  vezes).
+- O consenso (PoW, PoS ou outro) define quais blocos entram na corrente.
+
+
+CARACTERÍSTICAS
+
+- Descentralização: nas redes abertas, nenhuma entidade controla tudo sozinha.
+  O grau varia muito de um projeto para outro.
+- Acesso aberto: qualquer pessoa com internet pode criar uma carteira.
+- Transparência: em muitas redes as transações são públicas.
+- Pseudonimato: os endereços não trazem nomes, mas podem ser ligados a pessoas.
+  Pseudônimo não é o mesmo que anônimo.
+- Irreversibilidade: depois de confirmado, em geral não há como desfazer.
+- Emissão definida por regras: o Bitcoin, por exemplo, tem limite de 21 milhões
+  de unidades. Nem toda criptomoeda tem limite.
+
+
+MOEDA x TOKEN
+
+- Moeda (coin): o ativo nativo de uma blockchain, usado para pagar taxas.
+  Exemplos: BTC, ETH e SOL.
+- Token: criado por um contrato inteligente em uma blockchain que já existe.
+  Exemplos: USDC e UNI no Ethereum.
+
+
+TIPOS MAIS COMUNS
+
+    Tipo         | Para que serve                        | Exemplos
+    -------------+---------------------------------------+------------------
+    Pagamento    | Transferir e guardar valor            | BTC, LTC
+    Plataforma   | Pagar o uso de redes com contratos    | ETH, SOL, ADA
+    Stablecoin   | Acompanhar o preço de outro ativo     | USDT, USDC
+    Utilidade    | Acessar um serviço ou aplicação       | LINK, FIL
+    Governança   | Votar nas decisões de um protocolo    | UNI, AAVE
+    Memecoin     | Nascida de memes, muito especulativa  | DOGE, SHIB
+
+As categorias se misturam: um mesmo ativo pode ter mais de uma função.
+
+NFTs (tokens não fungíveis) também são tokens, mas cada um é único, e por isso
+não funcionam como moeda.
+
+
+STABLECOINS
+
+Tentam manter um preço estável, geralmente 1 dólar. Há três formas principais:
+
+- Lastro em moeda tradicional: um emissor guarda reservas (USDT, USDC).
+- Lastro em criptoativos: a garantia costuma valer mais que o emitido (DAI).
+- Algorítmica: usa mecanismos de oferta e demanda.
+
+Estável não quer dizer sem risco. Em 2022, a stablecoin algorítmica UST, da rede
+Terra, perdeu a paridade e entrou em colapso.
+
+
+COMO SURGEM NOVAS UNIDADES
+
+- Mineração (PoW): quem cria o bloco recebe moedas novas e taxas. No Bitcoin, o
+  subsídio cai pela metade a cada 210 mil blocos (halving) e é de 3,125 BTC
+  desde 2024.
+- Staking (PoS): validadores travam moedas como garantia e recebem recompensas.
+- Emissão inicial: parte ou todo o fornecimento é criado no lançamento e
+  distribuído por venda, reservas da equipe ou airdrop.
+
+
+COMO OBTER E GUARDAR
+
+É possível comprar em corretoras (exchanges), receber como pagamento, trocar com
+outra pessoa (P2P) ou ganhar como recompensa da rede.
+
+- Custodial: uma empresa guarda as chaves por você. É mais simples, mas você
+  depende dela.
+- Autocustódia: você guarda as chaves. Há mais controle, e perder a frase de
+  recuperação pode significar perder os fundos.
+- Hot wallet: conectada à internet, prática para o dia a dia.
+- Cold wallet: chaves fora da internet, indicada para guardar valores maiores.
+
+
+O QUE INFLUENCIA O PREÇO
+
+- Oferta e demanda.
+- Utilidade e adoção da rede.
+- Liquidez (facilidade de comprar e vender).
+- Notícias, regulação e cenário econômico.
+- Especulação.
+
+    Valor de mercado = preço x unidades em circulação
+
+Preço baixo por unidade não quer dizer que o ativo está "barato". É preciso
+olhar também a quantidade em circulação.
+
+
+VANTAGENS E LIMITAÇÕES
+
+Vantagens:
+
+- Funcionam 24 horas, todos os dias.
+- Permitem transferências internacionais sem bancos intermediários.
+- Podem ser programadas com contratos inteligentes.
+
+Limitações:
+
+- Preços muito voláteis.
+- Taxas e lentidão em momentos de rede congestionada.
+- Erros costumam ser irreversíveis.
+- O PoW consome muita energia.
+- Há golpes e uso em atividades ilícitas.
+
+
+RISCOS E GOLPES
+
+- Promessa de retorno garantido ou muito alto (pirâmides).
+- Phishing: sites e mensagens falsas que pedem a frase de recuperação.
+- Rug pull: os criadores abandonam o projeto e levam o dinheiro.
+- Pump and dump: o preço é inflado para que alguns vendam no topo.
+- Falência ou invasão de corretoras, como a quebra da FTX em 2022.
+
+
+REGULAÇÃO
+
+As regras mudam de país para país e continuam evoluindo. No Brasil, a Lei
+14.478/2022 trata das prestadoras de serviços de ativos virtuais, e o Banco
+Central é o responsável por regulá-las. Operações com criptoativos podem ter
+obrigações com a Receita Federal.
+
+Criptomoeda não é o mesmo que moeda digital de banco central (CBDC), que é
+emitida e controlada pelo próprio banco central.
+
+
+RESUMO
+
+- Criptomoedas são ativos digitais protegidos por criptografia.
+- Coin é nativa da blockchain; token é criado sobre ela.
+- A chave privada controla os fundos.
+- Há potencial de uso, mas também alta volatilidade e risco de perda.
+
+Veja mais em operacoes-basicas-em-blockchain.txt, PoW.txt, PoS.txt e
+criptografia-e-hashing.txt.
