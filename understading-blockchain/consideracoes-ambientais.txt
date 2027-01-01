@@ -1,0 +1,111 @@
+Environmental Considerations
+
+Environmental Considerations (Considerações Ambientais) são os efeitos que uma
+blockchain causa no meio ambiente: a energia que consome, as emissões que gera,
+os equipamentos que descarta e os recursos que usa. O tamanho do impacto depende
+principalmente do mecanismo de consenso.
+
+
+POR QUE O PROOF OF WORK GASTA TANTA ENERGIA
+
+No PoW, os mineradores competem calculando hashes, e quem tem mais máquinas tem
+mais chance de ganhar. Esse gasto é proposital: é ele que torna o ataque caro.
+
+    Preço da moeda sobe -> minerar dá mais lucro -> mais máquinas ligadas
+                        -> mais energia consumida
+
+Quando há mais hashrate, a dificuldade sobe. A rede não produz mais blocos nem
+processa mais transações por causa disso: o que aumenta é o custo de atacá-la.
+
+
+NÚMEROS DO BITCOIN
+
+Estimativas do Cambridge Centre for Alternative Finance, publicadas em 2025 com
+dados de 2024:
+
+    Indicador              | Estimativa
+    -----------------------+------------------------------------
+    Eletricidade por ano   | cerca de 138 TWh (~0,5% do mundo)
+    Emissões por ano       | cerca de 40 milhões de t de CO2e
+    Fontes sustentáveis    | 52,4% (42,6% renováveis, 9,8% nuclear)
+    Gás natural            | 38,2%
+    Carvão                 | 8,9%
+
+São estimativas: não existe um medidor da rede inteira, e os resultados mudam
+conforme o método e o ano.
+
+
+PRINCIPAIS IMPACTOS
+
+- Eletricidade: consumo alto e contínuo, que disputa energia com outros usos.
+- Emissões de carbono: dependem da fonte de energia usada em cada região.
+- Lixo eletrônico: ASICs ficam obsoletos em poucos anos e servem para pouco além
+  da mineração.
+- Água: usada no resfriamento e na geração da eletricidade.
+- Ruído e calor: incomodam quem mora perto de grandes instalações.
+
+
+PEGADA DE CARBONO
+
+    Emissões = energia consumida x intensidade de carbono da fonte
+
+O mesmo consumo polui muito mais com carvão do que com hidrelétrica, eólica,
+solar ou nuclear. Por isso a localização dos mineradores importa. Quando a China
+proibiu a mineração, em 2021, boa parte dela mudou para outros países, como os
+Estados Unidos e o Cazaquistão.
+
+
+ENERGIA POR TRANSAÇÃO
+
+Dividir o consumo total pelo número de transações dá um número muito alto no
+Bitcoin, mas a comparação pode enganar: o gasto serve para proteger a rede, e um
+bloco com mais transações não consome mais energia de mineração. Além disso, uma
+transação on-chain pode representar muitos pagamentos, como na Lightning Network.
+
+
+ALTERNATIVAS AO PROOF OF WORK
+
+No Proof of Stake, o direito de criar blocos vem de moedas travadas, sem disputa
+de processamento. Em 2022, no The Merge, o Ethereum trocou PoW por PoS e reduziu
+seu consumo de energia em mais de 99,9%.
+
+    Mecanismo         | Recurso principal      | Consumo de energia
+    ------------------+------------------------+-------------------
+    PoW               | Processamento          | Muito alto
+    PoS e DPoS        | Moedas em garantia     | Baixo
+    Proof of Capacity | Espaço em disco        | Menor que o do PoW
+    Proof of Authority| Identidade autorizada  | Baixo
+
+Cada opção tem trocas em segurança e descentralização. No Proof of Capacity,
+ainda há o desgaste e o descarte de discos.
+
+
+COMO REDUZIR O IMPACTO
+
+- Usar fontes renováveis ou de baixo carbono.
+- Aproveitar energia que seria desperdiçada, como o excedente de usinas ou o gás
+  queimado em poços de petróleo (flaring).
+- Reaproveitar o calor das máquinas para aquecer ambientes e estufas.
+- Usar equipamentos mais eficientes. Isso reduz a energia por hash, mas não
+  garante consumo total menor, pois a rede pode ligar mais máquinas.
+- Usar camadas 2 e rollups, que fazem mais transações com a mesma rede base.
+
+
+DEBATE E REGULAÇÃO
+
+- Críticos: o consumo é grande demais para o uso que a rede tem.
+- Defensores: a energia compra segurança, e a mineração pode financiar energia
+  renovável e equilibrar a rede elétrica, desligando nos horários de pico.
+- Regulação: alguns países limitam ou proíbem a mineração. Na União Europeia, o
+  regulamento MiCA exige divulgar informações sobre o impacto ambiental.
+
+
+RESUMO
+
+- O maior impacto vem do PoW: energia, emissões e lixo eletrônico.
+- A fonte de energia define quanto carbono é emitido.
+- O PoS consome muito menos, como mostrou o Ethereum.
+- Avaliar uma blockchain inclui olhar o consenso, a energia e o hardware usados.
+
+Veja mais em PoW.txt, PoS.txt, modelos-de-mineracao-e-incentivo.txt e
+protocolos-de-consenso.txt.
