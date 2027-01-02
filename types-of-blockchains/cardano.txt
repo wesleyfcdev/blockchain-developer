@@ -1,0 +1,168 @@
+Cardano
+
+Cardano é uma blockchain pública, de código aberto, que usa Proof of Stake e
+permite criar contratos inteligentes e tokens. Sua moeda nativa é a ADA. O
+projeto é conhecido por basear o desenvolvimento em pesquisa acadêmica revisada
+por pares e em métodos formais (técnicas matemáticas para verificar software).
+
+
+ORIGEM
+
+A rede principal foi lançada em 2017. O projeto foi iniciado por Charles
+Hoskinson, que também foi um dos cofundadores do Ethereum.
+
+Três organizações participaram do início:
+
+- Input Output (antiga IOHK): pesquisa e desenvolvimento.
+- Cardano Foundation: padrões, adoção e apoio à comunidade.
+- EMURGO: aplicações comerciais.
+
+O nome homenageia o matemático Gerolamo Cardano. A moeda ADA homenageia Ada
+Lovelace, considerada a primeira programadora.
+
+
+A MOEDA ADA
+
+- Usada para pagar taxas, fazer staking e participar da governança.
+- Fornecimento máximo de 45 bilhões de ADA.
+- A menor unidade é o lovelace: 1 ADA = 1.000.000 de lovelaces.
+
+
+OUROBOROS: O CONSENSO
+
+O Ouroboros é o protocolo de Proof of Stake da Cardano, um dos primeiros com
+prova de segurança publicada em pesquisa revisada por pares.
+
+- O tempo é dividido em épocas de 5 dias.
+- Cada época é dividida em slots de 1 segundo.
+- Em média, um bloco é produzido a cada 20 segundos.
+- Os blocos são criados por stake pools (grupos operados por um validador).
+- A escolha é pseudoaleatória: quanto mais stake a pool recebe, maior a chance
+  de produzir blocos.
+
+A finalidade é probabilística: quanto mais blocos vêm depois de uma transação,
+mais difícil é revertê-la.
+
+
+STAKING E DELEGAÇÃO
+
+Quem tem ADA pode delegar o stake a uma pool e receber parte das recompensas.
+
+- As moedas não saem da carteira do dono.
+- Não há período de bloqueio: a ADA delegada pode ser movimentada a qualquer
+  momento.
+- Não há slashing, ou seja, o protocolo não toma parte do stake como punição.
+  Uma pool com mau desempenho apenas rende menos.
+
+As recompensas vêm das taxas e da reserva de moedas ainda não emitidas. Uma
+parte é destinada ao tesouro da rede.
+
+
+MODELO eUTXO
+
+A Cardano usa o eUTXO (Extended Unspent Transaction Output), uma extensão do
+modelo de saídas não gastas do Bitcoin.
+
+Cada transação consome saídas existentes e cria novas. No eUTXO, essas saídas
+também podem carregar dados (datum) e ser protegidas por scripts.
+
+    Saídas antigas ---> Transação ---> Saídas novas
+    (são consumidas)                   (valor + dados)
+
+Vantagens:
+
+- Dá para saber a taxa e o resultado da transação antes de enviá-la.
+- Transações que usam saídas diferentes podem ser processadas em paralelo.
+
+Dificuldade:
+
+- Quando muitos usuários tentam gastar a mesma saída, só um consegue. As
+  aplicações precisam ser projetadas para isso, de forma diferente do modelo de
+  contas do Ethereum.
+
+
+CONTRATOS INTELIGENTES E TOKENS
+
+- Plutus: plataforma de contratos inteligentes, baseada na linguagem Haskell.
+- Aiken: linguagem criada para escrever contratos na Cardano, popular por ser
+  mais simples.
+- Marlowe: linguagem voltada a contratos financeiros.
+
+Os tokens nativos são reconhecidos pelo próprio livro-razão. Criar e transferir
+um token não exige um contrato como o ERC-20 do Ethereum. As regras de criação
+(minting policy) definem quem pode emitir ou queimar.
+
+
+FASES DE DESENVOLVIMENTO
+
+    Fase     | Foco
+    ---------+------------------------------------------------
+    Byron    | Lançamento da rede e da ADA (2017)
+    Shelley  | Descentralização e staking (2020)
+    Goguen   | Tokens nativos e contratos inteligentes (2021)
+    Basho    | Escalabilidade
+    Voltaire | Governança
+
+As fases não são totalmente sequenciais: algumas foram desenvolvidas em
+paralelo.
+
+
+GOVERNANÇA
+
+Com as atualizações Chang (2024) e Plomin (2025), os donos de ADA passaram a
+participar das decisões da rede. O modelo está descrito na proposta CIP-1694.
+
+- DReps (representantes delegados): votam em nome de quem delega a eles. O dono
+  de ADA também pode se registrar como DRep e votar por si.
+- Operadores de stake pools: votam em certos tipos de proposta.
+- Comitê Constitucional: verifica se as propostas respeitam a Constituição da
+  Cardano.
+
+O tesouro da rede pode financiar projetos aprovados por votação.
+
+
+ESCALABILIDADE
+
+- Hydra: solução de segunda camada em que um grupo faz transações fora da cadeia
+  principal, por canais chamados heads.
+- Mithril: gera certificados que permitem sincronizar um nó muito mais rápido.
+- Ouroboros Leios: evolução do consenso para aumentar a capacidade da rede,
+  apresentada como etapa em desenvolvimento.
+
+
+VANTAGENS
+
+- Consome muito menos energia que o Proof of Work.
+- Delegação simples, sem entregar a custódia das moedas.
+- Taxas previsíveis.
+- Forte base em pesquisa.
+
+
+DESVANTAGENS
+
+- O desenvolvimento cauteloso fez vários recursos chegarem devagar.
+- Ecossistema de aplicações e liquidez menor que o do Ethereum.
+- O modelo eUTXO e o Haskell têm uma curva de aprendizado maior.
+
+
+CARDANO x ETHEREUM
+
+    Característica  | Cardano                  | Ethereum
+    ----------------+--------------------------+--------------------------
+    Moeda           | ADA                      | ETH
+    Consenso        | Ouroboros (PoS)          | PoS (desde 2022)
+    Modelo          | eUTXO                    | Contas
+    Linguagens      | Aiken, Plutus            | Solidity, Vyper
+    Slashing        | Não                      | Sim
+    Fornecimento    | Máximo de 45 bilhões     | Sem limite fixo
+
+
+RESUMO
+
+- Cardano é uma blockchain PoS com contratos inteligentes.
+- A ADA paga taxas, participa do staking e da governança.
+- O Ouroboros é o protocolo de consenso.
+- O modelo eUTXO é uma das principais diferenças em relação ao Ethereum.
+
+Veja mais em ../understading-blockchain/PoS.txt e
+../understading-blockchain/criptomoedas.txt.
